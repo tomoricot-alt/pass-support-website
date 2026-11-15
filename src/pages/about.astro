@@ -1,0 +1,626 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+  {
+    en: "Passion",
+    ja: "情熱を持ち続ける",
+    desc: "常にスイーツ作りの原点である「人を笑顔にしたい」という情熱を抱き、未知のレシピや新しい挑戦に真摯に向き合います。"
+  },
+  {
+    en: "Professional",
+    ja: "確かな専門性と技術力",
+    desc: "ホテル調理長20年、機器メーカー10年の経験に基づき、感覚だけに頼らない科学的で再現性の高い技術を提供します。"
+  },
+  {
+    en: "Partnership",
+    ja: "現場に寄り添う伴走姿勢",
+    desc: "机上の空論を語るのではなく、貴社の厨房で一緒に手を動かし、スタッフの皆様が納得して自走できる環境を作ります。"
+  },
+  {
+    en: "Pass & Connect",
+    ja: "技術と文化を未来へつなぐ",
+    desc: "先人から受け継いだ日本の繊細なスイーツ技術を、次世代の若手パティシエや東南アジアをはじめとする世界へパスしていきます。"
+  }
+];
+
+const companyInfo = [
+  { term: "会社名", value: "株式会社パスサポート (Pass Support Co., Ltd.)" },
+  { term: "代表者", value: "代表取締役　松下 純 (Jun Matsushita)" },
+  { term: "設立", value: "2024年4月" },
+  { term: "事業内容", value: "スイーツ商品・メニュー開発支援\n製造オペレーション・工程改善コンサルティング\n製菓厨房機器の活用提案・導入支援・レシピ検証\nプロ向けセミナー・社員研修・展示会実演デモンストレーション\n海外（東南アジア・ベトナム）における製菓指導・人材育成支援" },
+  { term: "対応地域", value: "日本全国、東南アジア（ベトナム等） ※オンライン相談も対応" },
+  { term: "お問い合わせ", value: "info@pass-support.com" }
+];
+---
+
+<Layout
+  title="会社概要・代表紹介"
+  description="株式会社パスサポートの会社情報、代表取締役 松下純の経歴・創業ストーリー、理念、行動指針。製菓業界で約30年の現場経験をもとに、スイーツの技術を事業の力に変えるパートナーです。"
+  currentPath="/about"
+>
+  <section class="page-header">
+    <div class="container text-center">
+      <span class="section-badge font-en">ABOUT US</span>
+      <h1 class="page-title font-serif">会社概要・代表紹介</h1>
+      <p class="page-lead">
+        人と人のつながりをパスし、支え合う。<br />
+        スイーツの技術を、未来と世界へつなぐ架け橋となるために。
+      </p>
+    </div>
+  </section>
+
+  <!-- 代表メッセージセクション -->
+  <section class="message-section">
+    <div class="container">
+      <div class="message-card">
+        <div class="message-header">
+          <span class="section-badge font-en">MESSAGE</span>
+          <h2 class="section-title font-serif">代表メッセージ</h2>
+        </div>
+
+        <div class="message-body">
+          <div class="message-quote font-serif">
+            「30年間、厨房で培ってきた技術と知識を、<br />
+            今度はスイーツに挑戦するすべての人々の事業の力に。」
+          </div>
+
+          <p>
+            製菓業界に飛び込んでから、約30年が経ちました。<br />
+            京王プラザホテルの厨房で約20年間、パティシエとして洋菓子作りに没頭し、製菓調理長として婚礼やレストランのスイーツ開発、後進の育成に携わってまいりました。その後、厨房機器メーカーである株式会社エフ・エム・アイにて約10年間、全国のパティスリーやベーカリーを巡り、最新機器の活用提案やセミナー講師として現場の課題解決に取り組んできました。
+          </p>
+
+          <p>
+            ホテルでの「最高峰の味と美を追求する職人技」と、メーカーでの「最新テクノロジーと効率的なオペレーション設計」。この二つの視点を経験したことで、私が確信したのは、<strong style="color: var(--color-navy);">「どんなに素晴らしい味も、再現性のある製造オペレーションと仕組みがなければ、事業として継続・成長できない」</strong>ということです。
+          </p>
+
+          <p>
+            2024年4月、50歳を迎えた節目の年に「株式会社パスサポート」を立ち上げました。<br />
+            社名の「Pass Support」には、サッカーのパスのように互いの強みを受け渡し、支え合いながら、日本の誇るスイーツ文化と技術を次世代、そして東南アジアをはじめとする世界中へつないでいきたいという強い想いを込めています。
+          </p>
+
+          <p>
+            新商品の開発に悩む企業様、製造効率や品質のばらつきに苦しむ現場の責任者様、そして世界へ挑むチャレンジャーの皆様へ。<br />
+            机上の理論ではなく、皆様の厨房に飛び込み、共に手を動かすパートナーとして、事業の成功に伴走することをお約束いたします。
+          </p>
+
+          <div class="message-sign">
+            <div class="sign-role">株式会社パスサポート 代表取締役</div>
+            <div class="sign-name font-serif">松下 純</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社名由来とミッション -->
+  <section class="mission-section">
+    <div class="container">
+      <div class="mission-grid">
+        <div class="mission-box">
+          <div class="box-badge font-en">OUR MISSION</div>
+          <h3 class="box-title font-serif">スイーツで世界を笑顔にする</h3>
+          <p class="box-desc">
+            確かな製菓技術と科学的なオペレーションを融合し、新たなスイーツの価値を創造します。お客様の想いをパスサポートが受け取り、次の誰かへ繋ぐ。そのパスの輪を広げ、世界中の人々に笑顔と感動を届け、食文化の持続的な発展に貢献します。
+          </p>
+        </div>
+
+        <div class="mission-box">
+          <div class="box-badge font-en">ORIGIN OF NAME</div>
+          <h3 class="box-title font-serif">「パスサポート」の社名由来</h3>
+          <p class="box-desc">
+            <strong>「Pass（つなぐ・受け渡す・架け橋）」</strong><br />
+            スイーツを通じて人と人、文化と文化をつなぎ、熟練の職人技術を次世代へと受け継ぐ架け橋となります。<br />
+            <strong>「Support（支える・伴走する）」</strong><br />
+            現場の課題に深く寄り添い、製菓事業の持続可能な発展を全力で支え続けます。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 代表詳細経歴 -->
+  <section class="rep-detail-section">
+    <div class="container">
+      <div class="rep-card">
+        <div class="rep-img-side">
+          <img src="/images/c3f7b05f17ba2b106e21.webp" alt="株式会社パスサポート 代表 松下純" class="rep-full-photo" />
+          <div class="rep-specs-box">
+            <h4>専門スキル・領域</h4>
+            <ul>
+              <li>製菓業界30年の現場・製造指導実績</li>
+              <li>ホテル調理長としてのハイエンド商品開発</li>
+              <li>厨房機器（スチコン・ブラスト等）の活用プログラミング</li>
+              <li>海外展示会視察（仏・伊・台・中・泰・越）</li>
+              <li>ベトナムでのスイーツデモ・現地パティシエ育成</li>
+              <li>国際コンクール スイーツ部門メダル獲得</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rep-bio-side">
+          <span class="section-badge font-en">CAREER BACKGROUND</span>
+          <h2 class="rep-name-lg font-serif">
+            松下 純 <span class="en-sub font-en">Jun Matsushita</span>
+          </h2>
+          <div class="rep-title-line">
+            パティシエ / スイーツ事業アドバイザー / 製菓コンサルタント
+          </div>
+
+          <div class="bio-blocks">
+            <div class="bio-block">
+              <div class="bio-year font-en">1994 - 2014</div>
+              <div class="bio-content">
+                <h3>京王プラザホテル（約20年間）｜製菓調理長</h3>
+                <p>
+                  日本を代表する高級シティホテルにてパティシエとしての腕を磨き、製菓調理長に就任。ホテル内レストラン・カフェの洋菓子製造、ウェディングケーキ、VIP向けデザートの企画・開発を統括。現場の衛生管理、原価管理、若手パティシエの育成に深く携わる。
+                </p>
+              </div>
+            </div>
+
+            <div class="bio-block">
+              <div class="bio-year font-en">2014 - 2024</div>
+              <div class="bio-content">
+                <h3>株式会社エフ・エム・アイ（約10年間）｜製菓コンサルタント・専任講師</h3>
+                <p>
+                  業務用輸入厨房機器のリーディングカンパニーにて、全国の洋菓子店、ベーカリー、ホテル、食品メーカーを対象に最新機器のデモンストレーションや技術指導を担当。スチームコンベクションオーブンや急速冷凍機（ブラストチラー）を活用した製造ライン改善・レシピ開発で圧倒的な信頼を得る。
+                </p>
+              </div>
+            </div>
+
+            <div class="bio-block">
+              <div class="bio-year font-en">2024 - 現在</div>
+              <div class="bio-content">
+                <h3>株式会社パスサポート 設立・代表取締役就任</h3>
+                <p>
+                  50歳で独立起業。これまでの30年の知見を結集し、製菓現場の課題解決、商品開発、厨房機器導入支援を全国で展開。さらに、ベトナムのホシザキショールーム等でのワークショップ開催や国際コンクール挑戦を通じて、日本のスイーツ文化と技術の世界展開に挑戦している。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動指針 VALUES -->
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-badge font-en">OUR VALUES</span>
+        <h2 class="section-title">パスサポートの4つの行動指針</h2>
+        <p class="section-lead">日々の業務、お客様との対話、そしてスイーツ作りのすべてにおいて大切にしている価値観です。</p>
+      </div>
+
+      <div class="values-grid">
+        {
+          values.map((v, i) => (
+            <div class="value-card">
+              <div class="value-num font-en">0{i + 1}</div>
+              <div class="value-en font-en">{v.en}</div>
+              <h3 class="value-ja">{v.ja}</h3>
+              <p class="value-desc">{v.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 会社概要テーブル -->
+  <section class="company-table-section" id="company-profile">
+    <div class="container container-narrow">
+      <div class="section-header text-center">
+        <span class="section-badge font-en">COMPANY DATA</span>
+        <h2 class="section-title">会社概要</h2>
+      </div>
+
+      <div class="company-table-wrap">
+        <table class="company-table">
+          <tbody>
+            {
+              companyInfo.map((row) => (
+                <tr>
+                  <th>{row.term}</th>
+                  <td>
+                    {row.value.includes('\n') ? (
+                      <ul class="table-list">
+                        {row.value.split('\n').map((line) => (
+                          <li>{line}</li>
+                        ))}
+                      </ul>
+                    ) : row.term === 'お問い合わせ' ? (
+                      <a href={`mailto:${row.value}`} style="color: var(--color-gold); font-weight: 600; text-decoration: underline;">
+                        {row.value}
+                      </a>
+                    ) : (
+                      row.value
+                    )}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding: 72px 0 48px;
+    background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-title {
+    font-size: 2.8rem;
+    color: var(--color-navy);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .page-lead {
+    font-size: 1.1rem;
+    color: var(--color-text-sub);
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* 代表メッセージ */
+  .message-section {
+    padding: 88px 0;
+    background: var(--color-white);
+  }
+
+  .message-card {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .message-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .message-quote {
+    font-size: 1.45rem;
+    line-height: 1.6;
+    color: var(--color-navy);
+    background: var(--color-cream);
+    border-left: 4px solid var(--color-gold);
+    padding: 24px 32px;
+    margin-bottom: 36px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .message-body p {
+    font-size: 1.02rem;
+    color: var(--color-text-main);
+    line-height: 1.9;
+    margin-bottom: 24px;
+  }
+
+  .message-sign {
+    margin-top: 48px;
+    text-align: right;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .sign-role {
+    font-size: 0.88rem;
+    color: var(--color-text-sub);
+    margin-bottom: 4px;
+  }
+
+  .sign-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+
+  /* ミッションセクション */
+  .mission-section {
+    padding: 72px 0;
+    background: var(--color-cream);
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .mission-box {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 40px 36px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .box-badge {
+    color: var(--color-gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+
+  .box-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 16px;
+  }
+
+  .box-desc {
+    font-size: 0.92rem;
+    color: var(--color-text-sub);
+    line-height: 1.8;
+  }
+
+  /* 代表詳細経歴 */
+  .rep-detail-section {
+    padding: 96px 0;
+    background: var(--color-white);
+  }
+
+  .rep-card {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .rep-full-photo {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+  }
+
+  .rep-specs-box {
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+
+  .rep-specs-box h4 {
+    font-size: 0.95rem;
+    color: var(--color-navy);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .rep-specs-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rep-specs-box li {
+    font-size: 0.82rem;
+    color: var(--color-text-sub);
+    line-height: 1.55;
+    position: relative;
+    padding-left: 14px;
+  }
+  .rep-specs-box li::before {
+    content: '・';
+    position: absolute;
+    left: 0;
+    color: var(--color-gold);
+    font-weight: 700;
+  }
+
+  .rep-name-lg {
+    font-size: 2.4rem;
+    color: var(--color-navy);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .en-sub {
+    font-size: 1.1rem;
+    color: var(--color-gold);
+    font-weight: 500;
+    margin-left: 12px;
+  }
+
+  .rep-title-line {
+    font-size: 0.95rem;
+    color: var(--color-gold);
+    font-weight: 600;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bio-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .bio-block {
+    display: flex;
+    gap: 20px;
+  }
+
+  .bio-year {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--color-gold);
+    background: var(--color-gold-bg);
+    padding: 6px 12px;
+    border-radius: 4px;
+    height: fit-content;
+    white-space: nowrap;
+  }
+
+  .bio-content h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .bio-content p {
+    font-size: 0.88rem;
+    color: var(--color-text-sub);
+    line-height: 1.7;
+  }
+
+  /* 行動指針 VALUES */
+  .values-section {
+    padding: 96px 0;
+    background: var(--color-cream);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .value-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 36px 28px;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .value-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .value-en {
+    font-size: 0.82rem;
+    color: var(--color-gold);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .value-ja {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 12px;
+  }
+
+  .value-desc {
+    font-size: 0.88rem;
+    color: var(--color-text-sub);
+    line-height: 1.7;
+  }
+
+  /* 会社概要テーブル */
+  .company-table-section {
+    padding: 96px 0;
+    background: var(--color-white);
+  }
+
+  .company-table-wrap {
+    margin-top: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .company-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .company-table th,
+  .company-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .company-table tr:last-child th,
+  .company-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .company-table th {
+    width: 28%;
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .company-table td {
+    background: var(--color-white);
+    color: var(--color-text-main);
+    line-height: 1.75;
+  }
+
+  .table-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .table-list li::before {
+    content: '・';
+    color: var(--color-gold);
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .mission-grid {
+      grid-template-columns: 1fr;
+    }
+    .rep-card {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .bio-block {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .company-table th {
+      width: 35%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .company-table th,
+    .company-table td {
+      padding: 14px 16px;
+      display: block;
+      width: 100%;
+    }
+    .company-table th {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+  }
+</style>

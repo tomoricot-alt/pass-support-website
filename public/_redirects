@@ -1,5 +1,7 @@
 /2 / 301
-/company-1 /company 301
-/service-1-1 /service-1 301
-/service /service-1 301
+/company-1 /about 301
+/company /about 301
+/service-1-1 /services 301
+/service-1 /services 301
+/service /services 301
 /news/y7F96vRI /news 301

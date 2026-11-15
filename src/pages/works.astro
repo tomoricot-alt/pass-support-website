@@ -1,0 +1,328 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const categories = ["すべて", "展示会・実演", "海外指導・視察", "商品開発・改善", "セミナー・研修"];
+
+const worksData = [
+  {
+    category: "展示会・実演",
+    title: "FABEX デザート・スイーツ2025 出展＆実演デモンストレーション",
+    date: "2025年4月",
+    place: "東京ビッグサイト",
+    desc: "国内最大級の業務用食品・スイーツ見本市「FABEX」にて、最新厨房機器を活用したプロ向けスイーツ製造デモンストレーションを実施。現場の作業効率化と仕上がりの美しさを両立する実演を行い、多くの飲食・製菓関係者の注目を集めました。",
+    tags: ["展示会デモ", "厨房機器活用", "技術実演"],
+    img: "/images/2a0c359d6a81d448eb51.webp",
+    detailUrl: "/posts/yhkUsFJl"
+  },
+  {
+    category: "海外指導・視察",
+    title: "ホシザキベトナム スイーツワークショップ開催・技術指導",
+    date: "2024年秋",
+    place: "ベトナム・ホーチミン（ホシザキ大型ショールーム）",
+    desc: "ホシザキベトナム様の大型ショールームにて、現地のプロパティシエやカフェ・ベーカリー経営者を対象とした「ジャパニーズスイーツ・ワークショップ」を開催。日本のショートケーキ、パウンドケーキ、ムースなどの製菓技術とオペレーションを実演指導しました。",
+    tags: ["ベトナム", "海外ワークショップ", "現地パティシエ育成"],
+    img: "/images/ac41250eb5f77fc922d3.webp",
+    detailUrl: "/media"
+  },
+  {
+    category: "海外指導・視察",
+    title: "VIBS (Vietnam International Bakery Show) 2024 現地視察・市場調査",
+    date: "2024年12月",
+    place: "ベトナム・ホーチミン SECC",
+    desc: "ベトナム最大規模の製菓・製パン見本市「VIBS」を視察。アジア各国の最新製菓機器、現地食材・乳製品の動向、東南アジアにおける洋菓子市場のニーズを徹底調査し、今後の支援提案へ反映しています。",
+    tags: ["海外市場調査", "東南アジア", "展示会視察"],
+    img: "/images/5a79148f96df724853f1.webp",
+    detailUrl: "/posts/jFh5vRTe"
+  },
+  {
+    category: "展示会・実演",
+    title: "第22回 デザート・スイーツ＆ベーカリー展 参加・技術発信",
+    date: "2025年春",
+    place: "東京ビッグサイト",
+    desc: "製菓・製パン業界の専門展に参加し、製菓現場が直面する人材不足や原価高騰に対するオペレーション改善法を発信。現場に即した実践的なノウハウについて、多数の企業関係者と意見交換を行いました。",
+    tags: ["展示会", "オペレーション改善", "技術発信"],
+    img: "/images/7e54d357c7467fe811b5.webp",
+    detailUrl: "/posts/smartcity-release"
+  },
+  {
+    category: "商品開発・改善",
+    title: "【事例】洋菓子店様：看板焼き菓子のレシピ見直し＆スチコン焼成標準化",
+    date: "継続支援事例",
+    place: "国内洋菓子店（※守秘義務配慮事例）",
+    desc: "職人の経験に依存していた看板焼き菓子の焼成条件をスチコンのプログラムに落とし込み、仕込み手順をマニュアル化。焼きムラによる廃棄ロスを大幅に削減し、新人スタッフでも安定した品質製造を実現しました。",
+    tags: ["商品開発", "ロス削減", "スチコン活用"],
+    img: "/images/26302ef44204bdaa4093.jpg"
+  },
+  {
+    category: "セミナー・研修",
+    title: "【事例】厨房機器メーカー様：ユーザー向け製菓実演セミナー・レシピ検証",
+    date: "定期開催",
+    place: "各社テストキッチン・ショールーム",
+    desc: "厨房機器メーカー様のテストキッチンにて、全国のユーザーパティシエ・ベーカリー関係者に向けた機器活用セミナーを多数実施。機器の強みを最大限に活かした実践レシピの検証とデモンストレーションを行いました。",
+    tags: ["厨房機器メーカー", "実演セミナー", "レシピ検証"],
+    img: "/images/ee169c5fcb30f88527ce.webp"
+  },
+  {
+    category: "商品開発・改善",
+    title: "【事例】カフェ・レストラン様：急速冷凍を活用したデザートメニュー開発",
+    date: "メニュー開発事例",
+    place: "飲食企業様（※守秘義務配慮事例）",
+    desc: "ピークタイムの調理負担を軽減するため、急速冷凍・ブラストチラーを活用した半製品オペレーションを設計。仕込みをアイドルタイムに集約しつつ、提供時は本格的な出来立ての風味と食感を実現するデザートラインを構築しました。",
+    tags: ["急速冷凍活用", "メニュー開発", "仕込み平準化"],
+    img: "/images/c881023e9f37d54dbd2a.jpg"
+  }
+];
+---
+
+<Layout
+  title="実績・活動事例"
+  description="株式会社パスサポートの活動実績・事例紹介。国内大型展示会（FABEX等）での実演デモンストレーション、ベトナムでのスイーツワークショップ、企業様への商品開発・工程改善支援事例を掲載しています。"
+  currentPath="/works"
+>
+  <section class="page-header">
+    <div class="container text-center">
+      <span class="section-badge font-en">WORKS & ACHIEVEMENTS</span>
+      <h1 class="page-title font-serif">実績・活動事例</h1>
+      <p class="page-lead">
+        現場に根ざした約30年の経験が生み出す、確かな成果。<br />
+        展示会実演、海外ワークショップ、商品開発・現場改善の主な取り組みをご紹介します。
+      </p>
+    </div>
+  </section>
+
+  <!-- 実績一覧 -->
+  <section class="works-list-section">
+    <div class="container">
+      <!-- カテゴリフィルター案内 -->
+      <div class="works-notice-box">
+        <div class="notice-icon">ℹ</div>
+        <div>
+          <strong>実績の掲載方針について：</strong>
+          クライアント様の守秘義務およびブランド保護のため、企業様との個別プロジェクトは特定を避けたモデルケースとして記載しております。詳細な支援実績や同様の課題解決事例につきましては、面談時にお話しさせていただきます。
+        </div>
+      </div>
+
+      <div class="works-cards-grid">
+        {
+          worksData.map((item) => (
+            <div class="work-full-card card">
+              <div class="work-card-media">
+                <img src={item.img} alt={item.title} class="work-card-img" />
+                <span class="work-card-cat">{item.category}</span>
+              </div>
+              <div class="work-card-content">
+                <div class="work-meta">
+                  <span class="work-date">{item.date}</span>
+                  <span class="work-place">{item.place}</span>
+                </div>
+                <h2 class="work-title">{item.title}</h2>
+                <p class="work-desc">{item.desc}</p>
+                <div class="work-tags">
+                  {item.tags.map((t) => (
+                    <span class="tag-pill">#{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- 実績追加差し込みカード（プレースホルダー） -->
+      <div class="insert-card-box">
+        <div class="insert-card-inner">
+          <div class="insert-badge font-en">NEXT PROJECT</div>
+          <h3>Facebook等の講師実績・新規支援プロジェクトは随時更新予定</h3>
+          <p>
+            全国各地での製菓セミナー、厨房機器デモンストレーション、東南アジアでの最新プロジェクトなど、<br />
+            松下純の最新の活動実績は順次こちらのページおよび公式SNSにて公開してまいります。
+          </p>
+          <a href="/contact" class="btn btn-navy" style="margin-top: 16px;">
+            自社の課題に合わせた実績例を問い合わせる
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding: 72px 0 48px;
+    background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-title {
+    font-size: 2.8rem;
+    color: var(--color-navy);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .page-lead {
+    font-size: 1.1rem;
+    color: var(--color-text-sub);
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .works-list-section {
+    padding: 72px 0 96px;
+    background: var(--color-cream);
+  }
+
+  .works-notice-box {
+    background: #eef3f8;
+    border: 1px solid #c9d7e5;
+    border-radius: var(--radius-md);
+    padding: 18px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: #2c4257;
+    line-height: 1.65;
+    margin-bottom: 48px;
+  }
+  .notice-icon {
+    font-size: 1.2rem;
+    color: var(--color-navy);
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .works-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+
+  .work-full-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-card-media {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+  }
+
+  .work-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .work-full-card:hover .work-card-img {
+    transform: scale(1.05);
+  }
+
+  .work-card-cat {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(17, 34, 51, 0.9);
+    color: var(--color-gold-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+    backdrop-filter: blur(4px);
+  }
+
+  .work-card-content {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .work-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--color-gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: var(--font-en);
+  }
+
+  .work-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .work-desc {
+    font-size: 0.88rem;
+    color: var(--color-text-sub);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag-pill {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--color-border);
+  }
+
+  .insert-card-box {
+    background: var(--color-white);
+    border: 2px dashed #c5baa8;
+    border-radius: var(--radius-lg);
+    padding: 48px 32px;
+    text-align: center;
+  }
+
+  .insert-card-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .insert-badge {
+    background: var(--color-gold-bg);
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .insert-card-box h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 10px;
+  }
+
+  .insert-card-box p {
+    font-size: 0.92rem;
+    color: var(--color-text-sub);
+    line-height: 1.75;
+  }
+
+  @media (max-width: 600px) {
+    .works-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,509 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const servicePlans = [
+  {
+    type: "TYPE 01",
+    name: "スポット技術相談・現場診断",
+    target: "まずは現状の課題をプロに診断してほしい現場",
+    scope: "厨房の現状確認、工程のボトルネック抽出、スチコン等の機器設定診断、改善に向けたアドバイスシートの作成",
+    period: "半日〜1日（訪問またはオンライン）"
+  },
+  {
+    type: "TYPE 02",
+    name: "新商品・メニュー開発プロジェクト",
+    target: "看板スイーツや季節商品を開発・リニューアルしたい企業様",
+    scope: "コンセプト設計、オリジナルレシピ試作、現場設備に合わせたオペレーション設計、原価計算、スタッフへの製造指導",
+    period: "1ヶ月〜3ヶ月程度（プロジェクト単位）"
+  },
+  {
+    type: "TYPE 03",
+    name: "製造現場・オペレーション改善支援",
+    target: "製造ロス削減、品質安定化、量産化を目指す店舗・工場",
+    scope: "製造工程の分析、標準作業手順書（マニュアル）策定、急速冷凍等の活用による仕込み平準化、現場定着フォロー",
+    period: "2ヶ月〜6ヶ月程度（月2〜3回訪問＋リモート）"
+  },
+  {
+    type: "TYPE 04",
+    name: "厨房機器活用・導入プログラミング",
+    target: "高機能オーブンや急速冷却機を導入・更新予定の企業様",
+    scope: "機器選定アドバイス、製菓向け焼成・冷却プログラムのチューニング、現場スタッフへの操作指導、レシピ検証",
+    period: "機器導入前後 2日〜数週間"
+  },
+  {
+    type: "TYPE 05",
+    name: "社内研修・セミナー・実演デモ",
+    target: "スタッフ育成、展示会実演、専門学校での講話",
+    scope: "レベルに応じた実践ハンズオントレーニング、売れるスイーツの法則講話、展示会等でのスイーツ製造実演デモ",
+    period: "単発（半日〜全日）または定期開催"
+  },
+  {
+    type: "TYPE 06",
+    name: "海外展開（ベトナム等）現地支援",
+    target: "東南アジア進出、現地スタッフへの技術指導",
+    scope: "現地市場調査、現地食材に合わせたレシピ調整、ホシザキショールーム等を活用したワークショップ運営、現地指導",
+    period: "個別相談・現地渡航スケジュールに合わせて調整"
+  }
+];
+
+const mailSubject = encodeURIComponent("【お問い合わせ】パスサポート ホームページより");
+const mailBody = encodeURIComponent(
+`株式会社パスサポート 御中
+
+■ 貴社名 / 店舗名：
+■ ご担当者様お名前：
+■ ご連絡先電話番号：
+■ ご相談内容（該当するものにチェックまたはご記入ください）：
+  [ ] スイーツ商品・メニュー開発について
+  [ ] 製造現場・オペレーション改善について
+  [ ] 厨房機器の活用・導入支援について
+  [ ] セミナー・技術研修・講演について
+  [ ] 海外展開（ベトナム等）について
+  [ ] その他のお問い合わせ
+
+■ ご相談の詳細・現状の課題：
+
+
+------------------------------------------------`
+);
+const mailtoUrl = `mailto:info@pass-support.com?subject=${mailSubject}&body=${mailBody}`;
+---
+
+<Layout
+  title="料金のご案内・お問い合わせ"
+  description="株式会社パスサポートの料金方針とお問い合わせ窓口。完全オーダーメイド・個別お見積りにて、現場の規模や課題に合わせた最適なプランをご提案します。初回無料相談受付中。"
+  currentPath="/contact"
+>
+  <section class="page-header">
+    <div class="container text-center">
+      <span class="section-badge font-en">PRICE & CONTACT</span>
+      <h1 class="page-title font-serif">料金のご案内・お問い合わせ</h1>
+      <p class="page-lead">
+        現場の規模や課題に合わせた、無駄のない個別お見積り。<br />
+        初回のご相談・ヒアリングは無料です。まずはお気軽にお話しをお聞かせください。
+      </p>
+    </div>
+  </section>
+
+  <!-- 料金についてのご案内 -->
+  <section class="pricing-guide-section">
+    <div class="container">
+      <div class="pricing-policy-box">
+        <div class="policy-header">
+          <span class="section-badge font-en">OUR PRICING POLICY</span>
+          <h2 class="section-title font-serif">料金に関する考え方</h2>
+        </div>
+        <div class="policy-body">
+          <p>
+            株式会社パスサポートでは、<strong style="color: var(--color-navy);">定型の一律料金表を掲載しておりません。</strong><br />
+            それは、個人パティスリー、多店舗展開カフェ、ホテル、食品メーカーなど、お客様によって「製造規模」「既存の厨房設備」「スタッフの熟練度」「目指すゴール」がまったく異なるためです。
+          </p>
+          <p>
+            使わない不要な項目を省き、貴社にとって最大の投資対効果を生む「現場に合わせた最適プラン」をオーダーメイドで設計・お見積りいたします。
+            ご予算に合わせた支援内容の調整も柔軟に承っておりますので、ご安心ください。
+          </p>
+        </div>
+      </div>
+
+      <!-- 支援形態・プランの目安 -->
+      <div class="section-header" style="margin-top: 64px;">
+        <span class="section-badge font-en">SERVICE TYPES</span>
+        <h3 class="section-title">主な支援形態・プランの目安</h3>
+        <p class="section-lead">目的や期間に応じた支援形態の例です。これらを組み合わせたカスタマイズも可能です。</p>
+      </div>
+
+      <div class="plans-grid">
+        {
+          servicePlans.map((plan) => (
+            <div class="plan-card">
+              <div class="plan-type font-en">{plan.type}</div>
+              <h4 class="plan-name">{plan.name}</h4>
+              <div class="plan-target">
+                <strong>対象：</strong>{plan.target}
+              </div>
+              <div class="plan-scope">
+                <strong>主な支援内容：</strong>
+                <p>{plan.scope}</p>
+              </div>
+              <div class="plan-period">
+                <span class="period-label">想定期間：</span>
+                <span class="period-val">{plan.period}</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせセクション -->
+  <section class="contact-action-section">
+    <div class="container container-narrow">
+      <div class="contact-main-card">
+        <div class="text-center" style="margin-bottom: 32px;">
+          <span class="section-badge font-en">GET IN TOUCH</span>
+          <h2 class="section-title font-serif">お問い合わせ・ご相談</h2>
+          <p class="section-lead">
+            下記メールリンクよりメールソフトを起動してご連絡いただくか、<br />
+            記載のメールアドレスまで直接メッセージをお送りください。
+          </p>
+        </div>
+
+        <div class="contact-direct-box">
+          <div class="direct-label">公式お問い合わせメールアドレス</div>
+          <a href={mailtoUrl} class="direct-email-link font-en">
+            info@pass-support.com
+          </a>
+          <div class="direct-note">
+            ※クリックするとテンプレートが入力されたメールソフトが立ち上がります
+          </div>
+
+          <div style="margin-top: 24px;">
+            <a href={mailtoUrl} class="btn btn-primary btn-mail-large">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              メールを作成して送信する
+            </a>
+          </div>
+        </div>
+
+        <!-- メールテンプレート案内 -->
+        <div class="template-guide-box">
+          <div class="guide-header">
+            <h4>メール本文のテンプレート（コピー用）</h4>
+            <button class="copy-btn" id="copyTemplateBtn" aria-label="テンプレートをコピー">
+              テンプレートをコピー
+            </button>
+          </div>
+          <pre class="template-code" id="templateText"><code>宛先：info@pass-support.com
+件名：【お問い合わせ】パスサポート ホームページより
+
+株式会社パスサポート 御中
+
+■ 貴社名 / 店舗名：
+■ ご担当者様お名前：
+■ ご連絡先電話番号：
+■ ご相談内容（該当するものにチェックまたはご記入ください）：
+  [ ] スイーツ商品・メニュー開発について
+  [ ] 製造現場・オペレーション改善について
+  [ ] 厨房機器の活用・導入支援について
+  [ ] セミナー・技術研修・講演について
+  [ ] 海外展開（ベトナム等）について
+  [ ] その他のお問い合わせ
+
+■ ご相談の詳細・現状の課題：
+
+</code></pre>
+        </div>
+
+        <!-- ご相談の流れと安心の約束 -->
+        <div class="reassurance-box">
+          <h4>お問い合わせに際しての安心の約束</h4>
+          <ul>
+            <li><strong>初回ヒアリング無料：</strong>オンライン（Zoom等）または近隣訪問にて、まずは貴社の現状課題をじっくり伺います。</li>
+            <li><strong>しつこい営業はいたしません：</strong>ご提案内容とお見積りにご納得いただいた場合のみご契約となります。</li>
+            <li><strong>秘密保持の徹底：</strong>ご相談内容、新商品計画、厨房情報等の秘密情報は厳格に保護いたします。</li>
+            <li><strong>返信目安：</strong>通常、原則2営業日以内に代表の松下より直接ご返信差し上げます。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const copyBtn = document.getElementById('copyTemplateBtn');
+  const templateText = document.getElementById('templateText');
+  if (copyBtn && templateText) {
+    copyBtn.addEventListener('click', () => {
+      const code = templateText.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        copyBtn.textContent = 'コピーしました！';
+        setTimeout(() => {
+          copyBtn.textContent = 'テンプレートをコピー';
+        }, 2500);
+      });
+    });
+  }
+</script>
+
+<style>
+  .page-header {
+    padding: 72px 0 48px;
+    background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-title {
+    font-size: 2.8rem;
+    color: var(--color-navy);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .page-lead {
+    font-size: 1.1rem;
+    color: var(--color-text-sub);
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* 料金方針 */
+  .pricing-guide-section {
+    padding: 88px 0;
+    background: var(--color-white);
+  }
+
+  .pricing-policy-box {
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .policy-header {
+    margin-bottom: 20px;
+  }
+
+  .policy-body p {
+    font-size: 1rem;
+    color: var(--color-text-main);
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .plan-card {
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+  }
+  .plan-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--color-gold);
+  }
+
+  .plan-type {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .plan-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .plan-target {
+    font-size: 0.85rem;
+    color: var(--color-text-sub);
+    background: var(--color-white);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+  }
+
+  .plan-scope {
+    font-size: 0.88rem;
+    color: var(--color-text-main);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+  .plan-scope strong {
+    display: block;
+    color: var(--color-navy);
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+  }
+
+  .plan-period {
+    font-size: 0.84rem;
+    background: var(--color-gold-bg);
+    color: var(--color-navy);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+  }
+  .period-label {
+    font-weight: 700;
+    color: var(--color-gold);
+  }
+
+  /* お問い合わせフォーム・アクション */
+  .contact-action-section {
+    padding: 88px 0;
+    background: var(--color-cream);
+  }
+
+  .contact-main-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 56px 48px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-direct-box {
+    background: linear-gradient(135deg, #112233 0%, #1c354e 100%);
+    color: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .direct-label {
+    font-size: 0.85rem;
+    color: var(--color-gold-light);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .direct-email-link {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: inline-block;
+    letter-spacing: 0.04em;
+    transition: color 0.2s ease;
+  }
+  .direct-email-link:hover {
+    color: var(--color-gold-light);
+  }
+
+  .direct-note {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-top: 8px;
+  }
+
+  .btn-mail-large {
+    padding: 16px 36px;
+    font-size: 1.05rem;
+  }
+
+  .template-guide-box {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .guide-header {
+    background: var(--color-cream);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .guide-header h4 {
+    font-size: 0.92rem;
+    color: var(--color-navy);
+  }
+
+  .copy-btn {
+    background: var(--color-white);
+    border: 1px solid var(--color-gold);
+    color: var(--color-gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .copy-btn:hover {
+    background: var(--color-gold);
+    color: var(--color-white);
+  }
+
+  .template-code {
+    background: #f8fafc;
+    padding: 20px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+
+  .reassurance-box {
+    background: var(--color-cream);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    border: 1px solid var(--color-border);
+  }
+
+  .reassurance-box h4 {
+    font-size: 1.05rem;
+    color: var(--color-navy);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .reassurance-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .reassurance-box li {
+    font-size: 0.88rem;
+    color: var(--color-text-sub);
+    line-height: 1.65;
+    position: relative;
+    padding-left: 18px;
+  }
+  .reassurance-box li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    color: var(--color-gold);
+    font-size: 0.8rem;
+    top: 2px;
+  }
+
+  .reassurance-box strong {
+    color: var(--color-navy);
+  }
+
+  @media (max-width: 768px) {
+    .contact-main-card {
+      padding: 32px 20px;
+    }
+    .direct-email-link {
+      font-size: 1.35rem;
+      word-break: break-all;
+    }
+    .guide-header {
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+  }
+</style>

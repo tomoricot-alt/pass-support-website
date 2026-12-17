@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>C案 V2 BUSINESS SOLUTION｜株式会社パスサポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1d273b;
+  --navy2:#26344f;
+  --navy-deep:#151d2d;
+  --bg:#f7f5f0;
+  --surface:#ffffff;
+  --ink:#1f2530;
+  --sub:#5b626e;
+  --gold:#c59d4a;
+  --gold-light:#ebd394;
+  --gold-deep:#8c6b27;
+  --cta-red:#9b3228;
+  --cta-red-hover:#7d251d;
+  --line:#e0dad0;
+  --serif:"Shippori Mincho","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--bg);
+  line-height:1.8;overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{text-wrap:balance;line-break:strict}
+.nb{display:inline-block}
+.br-sp{display:none}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:200}
+.skip-link:focus{left:12px;top:12px}
+
+/* Header */
+header.site{background:linear-gradient(155deg,var(--navy) 0%,#232d42 65%,#2b272c 100%);color:#fff}
+.topbar-wrap{
+  position:sticky;top:0;z-index:60;
+  background:rgba(29,39,59,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.topbar{
+  max-width:1160px;margin:0 auto;padding:13px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.logo img{width:34px;height:auto}
+.logo-title{font-weight:900;font-size:17.5px;letter-spacing:.06em;line-height:1.2}
+.logo-title small{display:block;font-size:10.5px;font-weight:500;color:var(--gold-light);letter-spacing:.12em;margin-top:2px}
+.topbar nav{display:flex;align-items:center;gap:22px}
+.topbar nav a{color:#e8edf5;text-decoration:none;font-size:13.5px;font-weight:500;transition:color .2s}
+.topbar nav a:hover{color:var(--gold-light)}
+.topbar nav a.cta{
+  background:var(--gold);color:var(--navy-deep);padding:10px 18px;border-radius:4px;
+  font-weight:700;white-space:nowrap;
+}
+.topbar nav a.cta:hover{background:var(--gold-light);color:var(--navy-deep)}
+.sp-menu-btn{
+  display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);
+  color:#fff;min-width:44px;min-height:42px;padding:0 12px;border-radius:4px;
+  font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+}
+
+/* SP Drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(15,21,34,.55);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-backdrop.is-open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);
+  background:var(--navy);color:#fff;z-index:100;padding:22px 24px 36px;
+  transform:translateX(100%);transition:transform .28s ease;
+  display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.15);
+}
+.drawer.is-open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.16)}
+.drawer-close{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;width:38px;height:38px;border-radius:4px;font-size:20px;cursor:pointer}
+.drawer-nav{display:flex;flex-direction:column;margin-top:10px}
+.drawer-nav a{
+  text-decoration:none;color:#f1f4f9;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.12);
+  font-size:15px;font-weight:500;
+}
+.drawer-cta{
+  margin-top:22px;display:block;text-align:center;background:var(--gold);color:var(--navy-deep);
+  text-decoration:none;padding:14px;border-radius:4px;font-weight:700;font-size:14.5px;
+}
+
+/* Hero */
+.hero{
+  max-width:1160px;margin:0 auto;padding:52px 24px 62px;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center;
+}
+.hero .tag{
+  display:inline-block;background:rgba(197,157,74,.18);color:var(--gold-light);
+  border:1px solid rgba(197,157,74,.55);font-size:12.5px;font-weight:700;
+  padding:5px 14px;border-radius:999px;letter-spacing:.06em;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:800;
+  font-size:clamp(25px,2.95vw,38px);line-height:1.46;margin:18px 0 16px;letter-spacing:.03em;
+}
+.hero h1 .hl{color:var(--gold-light)}
+.hero p{color:#d5dce8;font-size:15px;max-width:36em;line-height:1.85}
+.hero .cta-row{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+.btn-gold{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--gold);color:var(--navy-deep);text-decoration:none;font-weight:700;
+  padding:15px 28px;border-radius:4px;font-size:14.5px;white-space:nowrap;
+  transition:background .2s;
+}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.45);color:#fff;text-decoration:none;font-weight:600;
+  padding:15px 24px;border-radius:4px;font-size:14.5px;white-space:nowrap;
+  transition:background .2s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero figure img{width:100%;height:340px;object-fit:cover;object-position:38% 58%;border-radius:6px;border:1px solid rgba(255,255,255,.14)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.badge{
+  background:rgba(255,255,255,.07);border:1px solid rgba(235,211,148,.28);
+  border-radius:6px;padding:12px 8px;text-align:center;
+}
+.badge b{display:block;font-family:var(--serif);font-size:20px;font-weight:800;color:var(--gold-light);line-height:1.2}
+.badge span{font-size:11px;color:#d0d8e6;display:block;margin-top:3px}
+
+/* Sections */
+section{padding:76px 24px}
+section.white{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inner{max-width:1160px;margin:0 auto}
+.sec-head{margin-bottom:38px}
+.sec-head .en{font-size:12px;letter-spacing:.26em;color:var(--gold-deep);font-weight:700;text-transform:uppercase}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,32px);font-weight:800;color:var(--navy);margin-top:6px;letter-spacing:.04em}
+.sec-head p{color:var(--sub);font-size:14.5px;margin-top:8px;max-width:720px}
+
+/* Symmetric 3+2 Issues (ZERO orphans) */
+.issue-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.issue{
+  flex:0 1 calc((100% - 32px) / 3);min-width:270px;
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:4px;padding:20px 22px;font-size:14.5px;font-weight:700;color:var(--navy);
+}
+.issue span{display:block;color:var(--sub);font-size:13px;font-weight:400;margin-top:7px}
+
+/* Symmetric 3+2 Services (ZERO orphans, ZERO mid-word katakana splits) */
+.svc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.svc{
+  flex:0 1 calc((100% - 40px) / 3);min-width:280px;
+  background:var(--bg);border:1px solid var(--line);border-radius:6px;
+  padding:26px 24px;display:flex;flex-direction:column;
+}
+.svc .n{
+  background:var(--navy);color:var(--gold-light);font-weight:900;font-size:12px;
+  display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:3px;letter-spacing:.12em;
+}
+.svc h3{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--navy);margin:12px 0 8px;line-height:1.45}
+.svc p{font-size:13.5px;color:var(--sub);line-height:1.8;margin-bottom:12px}
+.svc ul{list-style:none;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.svc ul li{font-size:12.5px;color:var(--ink);padding:3px 0 3px 14px;position:relative}
+.svc ul li::before{content:"▪";position:absolute;left:0;color:var(--gold-deep);font-size:10px;top:5px}
+
+/* Fee Guide (No Prices, Clear Structure) */
+.fee-panel{
+  margin-top:44px;background:var(--surface);border:2px solid var(--navy);border-radius:6px;padding:34px 32px;
+}
+.fee-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.fee-panel-head h3{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--navy)}
+.fee-panel-head p{font-size:14px;color:var(--sub);max-width:720px;margin-top:6px}
+.fee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fee-item{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:18px 16px;display:flex;flex-direction:column}
+.fee-item .pill{
+  display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;
+  font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:8px;
+}
+.fee-item h4{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.fee-item p{font-size:12.5px;color:var(--sub);line-height:1.7;flex:1}
+.fee-item .est{margin-top:12px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:700;color:var(--gold-deep)}
+.btn-navy{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#fff;text-decoration:none;font-weight:700;
+  padding:14px 28px;border-radius:4px;font-size:14.5px;white-space:nowrap;
+}
+.btn-navy:hover{background:var(--navy2)}
+.btn-action{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--cta-red);color:#fff;text-decoration:none;font-weight:700;
+  padding:15px 32px;border-radius:4px;font-size:15px;white-space:nowrap;
+}
+.btn-action:hover{background:var(--cta-red-hover)}
+
+/* Profile */
+.profile-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  display:grid;grid-template-columns:360px 1fr;overflow:hidden;
+}
+.profile-media{display:flex;flex-direction:column;background:#ede8df}
+.profile-media img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:45% 58%;flex:1}
+.profile-media figcaption{padding:9px 14px;font-size:11.5px;color:var(--sub);background:var(--bg);border-top:1px solid var(--line)}
+.profile-card .info{padding:34px 36px}
+.profile-card h3{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--navy)}
+.profile-card .role{color:var(--gold-deep);font-weight:700;font-size:13px;letter-spacing:.08em;margin:4px 0 14px}
+.profile-card p{font-size:14.5px;color:#39424e;margin-bottom:12px}
+.profile-card table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+.profile-card th,.profile-card td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.profile-card th{background:var(--bg);color:var(--navy);white-space:nowrap;width:160px}
+
+.cred-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.cred-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+.cred-card h4{font-family:var(--serif);font-size:16px;font-weight:800;color:var(--navy);border-left:4px solid var(--gold);padding-left:10px;margin-bottom:12px}
+.cred-card ul{list-style:none;font-size:13px;color:var(--ink)}
+.cred-card ul li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.cred-card ul li:last-child{border-bottom:none}
+
+/* Works Gallery (1 main + 4 thumbs + 2 sub cards) */
+.work-featured{
+  background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:28px;margin-bottom:24px;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;
+}
+.work-featured-main img{width:100%;height:300px;object-fit:cover;object-position:38% 58%;border-radius:4px}
+.work-cat{font-size:11.5px;font-weight:700;color:var(--gold-deep);letter-spacing:.1em;display:block;margin-bottom:6px}
+.work-featured h3{font-family:var(--serif);font-size:21px;color:var(--navy);margin-bottom:10px}
+.work-featured p{font-size:13.5px;color:var(--sub);margin-bottom:16px}
+.work-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.work-thumbs img{width:100%;height:76px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+
+.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.work{background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.work img{width:100%;height:210px;object-fit:cover}
+.work .cap{padding:18px 20px}
+.work .cap b{display:block;font-family:var(--serif);font-size:16.5px;color:var(--navy);margin:4px 0 6px}
+.work .cap span{font-size:13px;color:var(--sub)}
+.work-ph{
+  height:210px;background:repeating-linear-gradient(135deg,#f3efe7,#f3efe7 12px,#eae4d7 12px,#eae4d7 24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;color:var(--sub);font-size:12.5px;border-bottom:1px solid var(--line);
+}
+.work-ph strong{color:var(--navy);font-size:13.5px;margin-bottom:6px}
+
+/* Mid CTA Band */
+.mid-cta-band{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  color:#fff;padding:44px 24px;text-align:center;
+}
+.mid-cta-band h2{font-family:var(--serif);font-size:clamp(21px,2.8vw,28px);margin-bottom:10px}
+.mid-cta-band p{color:#d5dce8;font-size:14.5px;max-width:640px;margin:0 auto 22px}
+.mid-cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* Video Box (Lite YouTube Facade) */
+.video-box{
+  background:var(--navy);border-radius:8px;padding:34px;
+  display:grid;grid-template-columns:.82fr 1.18fr;gap:32px;align-items:center;color:#fff;
+}
+.video-box .en{font-size:11.5px;letter-spacing:.24em;color:var(--gold-light);font-weight:700}
+.video-box h3{font-family:var(--serif);font-size:23px;font-weight:800;margin:8px 0 12px;line-height:1.45}
+.video-box p{color:#d5dce8;font-size:14px;margin-bottom:14px}
+.video-box a.yt-link{color:var(--gold-light);font-size:13px;font-weight:700;text-underline-offset:4px}
+.yt-facade{position:relative;aspect-ratio:16/9;background:#0e131e;border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.18)}
+.yt-facade img{width:100%;height:100%;object-fit:cover}
+.yt-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,30,.78) 0%,rgba(14,19,30,.2) 60%,rgba(14,19,30,.12) 100%);display:flex;align-items:center;justify-content:center}
+.yt-play{width:70px;height:70px;border-radius:50%;background:var(--cta-red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:4px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+.yt-facade:hover .yt-play{transform:scale(1.08)}
+.yt-title{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-size:13px;font-weight:700}
+.yt-facade iframe{width:100%;height:100%;border:0}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px 18px;text-align:center}
+.step .n{
+  width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-light);
+  font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+}
+.step b{display:block;font-family:var(--serif);font-size:16px;color:var(--navy);margin-bottom:6px}
+.step span{font-size:13px;color:var(--sub)}
+
+/* FAQ */
+.faq-list{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;font-size:15px;color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"＋";color:var(--gold-deep);font-size:18px;font-weight:700;flex-shrink:0}
+.faq-item[open] summary::after{content:"－"}
+.faq-item .faq-a{padding:0 22px 18px;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:14px}
+
+/* Contact Form */
+.demo-alert{
+  max-width:760px;margin:0 auto 24px;background:var(--bg);border:1px solid var(--gold);border-left:4px solid var(--gold);
+  border-radius:4px;padding:14px 18px;font-size:13px;color:var(--ink);
+}
+.corp-form{
+  max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:36px 36px;
+}
+.form-row{margin-bottom:18px}
+.form-row label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--navy)}
+.req{background:var(--cta-red);color:#fff;font-size:10.5px;padding:1px 7px;border-radius:2px}
+.opt{background:var(--bg);color:var(--sub);font-size:10.5px;padding:1px 7px;border-radius:2px;font-weight:500}
+.corp-form input[type="text"],
+.corp-form input[type="email"],
+.corp-form input[type="tel"],
+.corp-form textarea{
+  width:100%;padding:12px 14px;border:1px solid #cfc9be;border-radius:4px;
+  font-family:var(--sans);font-size:14.5px;color:var(--ink);
+}
+.corp-form textarea{min-height:130px;resize:vertical}
+.char-count{text-align:right;font-size:11.5px;color:var(--sub);margin-top:4px}
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
+.check-grid label{font-weight:400;margin:0;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.form-submit{
+  width:100%;padding:16px;background:var(--navy);color:#fff;border:none;border-radius:4px;
+  font-size:15.5px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+}
+.form-submit:hover{background:var(--navy2)}
+.demo-status{margin-top:16px;padding:16px;background:var(--bg);border:1px solid var(--gold);border-radius:4px;font-size:13.5px;line-height:1.8}
+
+footer{background:var(--navy);color:#c3ccdc;padding:42px 24px 50px;text-align:center;font-size:12.5px}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:14px 0}
+.footer-links a{color:#e6ebf2;text-decoration:none}
+footer a.back{color:var(--gold-light)}
+
+/* SP Sticky Bottom Bar */
+.sp-sticky-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;
+  background:var(--surface);border-top:1px solid var(--line);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;
+  box-shadow:0 -4px 18px rgba(21,29,45,.12);
+}
+.sp-sticky-bar a{
+  flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:700;
+  padding:12px 6px;border-radius:4px;white-space:nowrap;
+}
+.sp-sticky-bar .bar-fee{border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.sp-sticky-bar .bar-contact{background:var(--cta-red);color:#fff}
+
+@media (max-width:980px){
+  .issue,.svc{flex:0 1 calc((100% - 20px) / 2)}
+  .fee-grid{grid-template-columns:repeat(2,1fr)}
+  .profile-card{grid-template-columns:1fr}
+  .profile-media img{min-height:280px;height:300px}
+  .work-featured{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .video-box{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  body{padding-bottom:74px}
+  .br-sp{display:inline}
+  .topbar{padding:11px 16px}
+  .topbar nav{display:none}
+  .sp-menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .sp-sticky-bar{display:flex}
+  .hero{grid-template-columns:1fr;padding:30px 18px 40px;gap:26px}
+  .hero .tag{font-size:11.5px;padding:5px 11px;letter-spacing:.03em}
+  .hero h1{font-size:25px}
+  .hero .cta-row{flex-direction:column}
+  .hero .cta-row a{width:100%}
+  .hero figure img{height:240px}
+  section{padding:56px 18px}
+  .issue,.svc{flex:1 1 100%;min-width:0}
+  .fee-panel{padding:24px 18px}
+  .fee-grid{grid-template-columns:1fr}
+  .profile-card .info{padding:24px 18px}
+  .profile-card th{width:116px;font-size:12.5px;padding:8px}
+  .profile-card td{font-size:12.5px;padding:8px}
+  .cred-row{grid-template-columns:1fr}
+  .work-featured{padding:18px}
+  .work-featured-main img{height:220px}
+  .work-thumbs{grid-template-columns:repeat(2,1fr)}
+  .works-grid{grid-template-columns:1fr}
+  .video-box{padding:24px 18px}
+  .flow{grid-template-columns:1fr}
+  .corp-form{padding:24px 18px}
+  .check-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="topbar-wrap">
+  <div class="topbar">
+    <a class="logo" href="#top">
+      <img src="images/2b4c76e8b7a436493774.webp" alt="株式会社パスサポート ロゴ" width="34" height="32">
+      <span class="logo-title">株式会社パスサポート<small>SWEETS BUSINESS ADVISOR</small></span>
+    </a>
+    <nav aria-label="メインナビゲーション">
+      <a href="#service">サービス・料金</a>
+      <a href="#profile">代表紹介</a>
+      <a href="#works">活動・実績</a>
+      <a href="#movie">動画</a>
+      <a href="#faq">よくある質問</a>
+      <a class="cta" href="#contact">お問い合わせ・ご相談</a>
+    </nav>
+    <button type="button" class="sp-menu-btn" data-drawer-open aria-expanded="false" aria-controls="c-drawer" aria-label="メニューを開く">MENU</button>
+  </div>
+</div>
+
+<div class="drawer-backdrop" data-drawer-backdrop></div>
+<aside id="c-drawer" class="drawer" data-drawer aria-hidden="true" aria-label="モバイルメニュー">
+  <div class="drawer-head">
+    <strong style="font-size:15px">株式会社パスサポート</strong>
+    <button type="button" class="drawer-close" data-drawer-close aria-label="メニューを閉じる">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#issues">解決できる課題</a>
+    <a href="#service">サービス・料金</a>
+    <a href="#fee-guide">ご支援形態・お見積り</a>
+    <a href="#profile">代表紹介・受賞・講師実績</a>
+    <a href="#works">活動・実績</a>
+    <a href="#movie">密着取材動画</a>
+    <a href="#flow">ご相談の流れ</a>
+    <a href="#faq">よくある質問</a>
+  </nav>
+  <a class="drawer-cta" href="#contact" data-drawer-close>お問い合わせ・ご相談</a>
+</aside>
+
+<header id="top" class="site">
+  <div class="hero">
+    <div>
+      <span class="tag">スイーツ事業アドバイザー｜製菓技術・事業支援</span>
+      <h1>
+        <span class="nb">スイーツの技術を、</span><span class="hl nb">事業の力に。</span><br>
+        <span class="nb">商品開発から現場改善まで</span><br class="br-sp"><span class="nb">一貫支援。</span>
+      </h1>
+      <p>京王プラザホテル製菓調理長 約20年、厨房機器メーカー技術指導 約10年。製菓キャリア約30年の代表・松下純が、貴社のスイーツ事業の課題解決と人材育成に伴走します。</p>
+      <div class="cta-row">
+        <a class="btn-gold" href="#contact">お問い合わせ・ご相談</a>
+        <a class="btn-ghost" href="#fee-guide">サービス・料金を見る</a>
+      </div>
+    </div>
+    <figure>
+      <img src="images/884ff86759d32598b775.webp" alt="展示会で製菓デモンストレーションを行う代表・松下純">
+      <div class="badges">
+        <div class="badge"><b>約30年</b><span>製菓キャリア</span></div>
+        <div class="badge"><b>年間30回</b><span>全国セミナー講師</span></div>
+        <div class="badge"><b>年間10回+</b><span>展示会実演</span></div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+  <section id="issues">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="en">ISSUES</div>
+        <h2>こんな課題はありませんか</h2>
+        <p>ホテル・洋菓子店・飲食チェーン・食品メーカー・厨房機器関連企業まで、現場に密着した課題解決をご支援します。</p>
+      </div>
+      <div class="issue-grid">
+        <div class="issue">新商品を出したいが、レシピ開発のリソースが足りない<span>→ 01. スイーツ商品・メニュー開発</span></div>
+        <div class="issue">製造品質が安定せず、作業ロスや属人化が課題<span>→ 02. 製造現場・オペレーション改善</span></div>
+        <div class="issue">導入した厨房機器を使いこなせていない<span>→ 03. 厨房機器の活用・導入支援</span></div>
+        <div class="issue">現場スタッフの製菓技術・商品力を底上げしたい<span>→ 04. 技術研修・講演・セミナー</span></div>
+        <div class="issue">海外拠点への技術展開や現地人材育成を進めたい<span>→ 05. 海外展開・人材育成支援</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" class="white">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="en">SERVICES &amp; FEE GUIDE</div>
+        <h2>サービス・料金 ― 5つの支援領域</h2>
+        <p>製菓の現場と厨房機器の両面を知る専門家が、課題と体制に合わせて柔軟に支援します。</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="n">01</span>
+          <h3><span class="nb">スイーツ商品・</span><span class="nb">メニュー開発</span></h3>
+          <p>ホテル水準のレシピ設計から試作・原価調整・量産化まで、売れるスイーツづくりを支援します。</p>
+          <ul>
+            <li>コンセプト・ターゲット設計と試作検証</li>
+            <li>原材料選定・コストバランス最適化</li>
+            <li>再現性の高いレシピ標準化</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="n">02</span>
+          <h3><span class="nb">製造現場・</span><span class="nb">オペレーション改善</span></h3>
+          <p>製造工程・仕込み手順・作業動線を見直し、品質の安定化、生産性向上、ロス削減を目指します。</p>
+          <ul>
+            <li>製造ライン・厨房動線の現地診断</li>
+            <li>属人化を防ぐマニュアル・手順整備</li>
+            <li>歩留まり改善と安定供給体制の構築</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="n">03</span>
+          <h3><span class="nb">厨房機器の</span><span class="nb">活用・導入支援</span></h3>
+          <p>機器メーカー約10年の経験を生かし、焼成テスト・選定から導入後の活用定着まで支援します。</p>
+          <ul>
+            <li>スチームコンベクション等の焼成検証</li>
+            <li>導入済み設備の活用メニュー拡張</li>
+            <li>展示会・代理店向け実演デモ企画</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="n">04</span>
+          <h3><span class="nb">技術研修・</span><span class="nb">講演・セミナー</span></h3>
+          <p>全国年間30回の講師実績をもとに、企業向け社員研修・製菓学校講義・各種講演を実施します。</p>
+          <ul>
+            <li>企業向け実践製菓技術・商品開発研修</li>
+            <li>最新スイーツトレンド・実務講演</li>
+            <li>学生・若手職人向け技術指導・講話</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="n">05</span>
+          <h3><span class="nb">海外展開・</span><span class="nb">人材育成支援</span></h3>
+          <p>アジア展示会視察・海外技術交流の経験をもとに、日本の製菓技術の現地定着を支援します。</p>
+          <ul>
+            <li>東南アジア（ベトナム等）現地指導</li>
+            <li>現地原材料・設備に適合したレシピ設計</li>
+            <li>ワークショップ企画・技術継承支援</li>
+          </ul>
+        </article>
+      </div>
+
+      <div id="fee-guide" class="fee-panel">
+        <div class="fee-panel-head">
+          <div>
+            <h3>ご支援形態と料金の考え方</h3>
+            <p>支援内容・期間・店舗数・開発品目数により最適な体制が異なるため、具体的な金額表は設けておりません。ご要望をヒアリングのうえ、<strong>個別にお見積り</strong>いたします。</p>
+          </div>
+          <a class="btn-navy" href="#contact">ご支援・お見積りのご相談</a>
+        </div>
+        <div class="fee-grid">
+          <div class="fee-item">
+            <span class="pill">スポット</span>
+            <h4>個別相談・現場診断</h4>
+            <p>商品・製造工程・厨房機器活用の課題整理を単発でサポート。</p>
+            <div class="est">料金：個別お見積り</div>
+          </div>
+          <div class="fee-item">
+            <span class="pill">プロジェクト</span>
+            <h4>開発・現場改善伴走</h4>
+            <p>新メニュー開発から製造オペレーション定着まで期間限定で伴走。</p>
+            <div class="est">料金：個別お見積り</div>
+          </div>
+          <div class="fee-item">
+            <span class="pill">研修・実演</span>
+            <h4>セミナー・研修・展示会</h4>
+            <p>企業内技術研修、各種講演、展示会デモンストレーションに対応。</p>
+            <div class="est">料金：個別お見積り</div>
+          </div>
+          <div class="fee-item">
+            <span class="pill">継続顧問</span>
+            <h4>アドバイザリー契約</h4>
+            <p>月次での新商品企画・品質維持・人材育成・海外展開を継続支援。</p>
+            <div class="est">料金：個別お見積り</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="en">PROFILE &amp; CREDENTIALS</div>
+        <h2>代表紹介</h2>
+      </div>
+      <div class="profile-card">
+        <figure class="profile-media">
+          <img src="images/e6c0bdc6343317628206.webp" alt="展示会で解説実演を行う株式会社パスサポート代表取締役 松下純">
+          <figcaption>FABEX 2025 実演時の代表・松下 純（※正面ポートレート受領後に差替予定）</figcaption>
+        </figure>
+        <div class="info">
+          <h3>松下 純 <span style="font-size:14px;font-weight:500;color:var(--sub);margin-left:8px">Jun Matsushita</span></h3>
+          <div class="role">株式会社パスサポート 代表取締役 ／ スイーツ事業アドバイザー</div>
+          <p>京王プラザホテルにて約20年間、製菓調理長としてホテル洋菓子全般・メニュー開発を統括。その後、厨房機器メーカー・株式会社エフ・エム・アイにて約10年間、全国年間30回のセミナー講師・年間10回以上の展示会デモンストレーション・技術指導を担当しました。</p>
+          <p>製菓の現場と厨房機器の両面に精通する立場から50歳で独立し、2024年4月に株式会社パスサポートを設立。国内および東南アジアのスイーツ事業を支援しています。</p>
+          <table>
+            <tr><th>1994年〜2014年</th><td>株式会社 京王プラザホテル（1997年多摩・製菓調理長就任／2005年京王百貨店初スイーツイベント出店）</td></tr>
+            <tr><th>2014年〜2024年</th><td>株式会社 エフ・エム・アイ（コンサルティングチーム シェフパティシエ／FMI UNOXチームリーダー 2019〜2021年／イタリアUNOX本社研修）</td></tr>
+            <tr><th>2024年4月〜現在</th><td>株式会社 パスサポート 設立・代表取締役</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="cred-row">
+        <div class="cred-card">
+          <h4>主なコンテスト受賞歴</h4>
+          <ul>
+            <li>2003年　第3回 KIRIクリームチーズコンテスト 銅賞</li>
+            <li>2008年　第6回 KIRIクリームチーズコンテスト 銅賞</li>
+            <li>2009年　第1回 カリフォルニアイチジクレシピコンテスト 第2位</li>
+            <li>2009年　第1回 北米ワイルドブルーベリーレシピコンテスト 銀賞</li>
+            <li>京王プラザホテル 社内賞4回・共同顧客満足度優秀賞 受賞</li>
+          </ul>
+        </div>
+        <div class="cred-card">
+          <h4>講師・海外視察・活動実績</h4>
+          <ul>
+            <li>全国での製菓・厨房機器セミナー講師（年間30回規模）</li>
+            <li>展示会デモンストレーション（年間10回以上／FABEX 2025 等）</li>
+            <li>海外展示会視察（イタリア・フランス・台湾・中国・タイ・ベトナム）</li>
+            <li>※Facebook公式の最新講師実績リストは確認・受領後に追記予定</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="white">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="en">WORKS</div>
+        <h2>代表的な活動・実績</h2>
+        <p>展示会でのライブ実演や海外視察など、確認済みの現場活動をご紹介します。</p>
+      </div>
+
+      <article class="work-featured">
+        <div class="work-featured-main">
+          <img src="images/884ff86759d32598b775.webp" alt="FABEX 2025 デバイヤーブース実演中の松下純">
+        </div>
+        <div>
+          <span class="work-cat">展示会・実演デモンストレーション｜2025年4月・東京ビッグサイト</span>
+          <h3>FABEX デザート・スイーツ＆ベーカリー展 2025</h3>
+          <p>コーンズ・アンド・カンパニー・リミテッド様のご依頼により製菓デモンストレーターとして参加。デバイヤー社「スイートコーティングシステム」「ルチューブ」「パンチングタルトリング」の実演とサンプル展示を実施し、現場視点での導入活用を伝えました。</p>
+          <div class="work-thumbs">
+            <img src="images/e6c0bdc6343317628206.webp" alt="来場者へ解説する松下純" style="object-position:45% 58%">
+            <img src="images/0fc6e85d73901d96f4b4.webp" alt="焼成展示したベリータルト">
+            <img src="images/ac41250eb5f77fc922d3.webp" alt="アーモンドショコラ実演">
+            <img src="images/5a79148f96df724853f1.webp" alt="ルチューブと口金">
+          </div>
+        </div>
+      </article>
+
+      <div class="works-grid">
+        <article class="work">
+          <img src="images/7e54d357c7467fe811b5.webp" alt="ベトナム・ホーチミン市（VIBS 2024 視察）">
+          <div class="cap">
+            <span class="work-cat">海外視察・市場調査｜2024年12月</span>
+            <b>VIBS ベトナム国際ベーカリーショー 2024 視察</b>
+            <span>ホーチミン市での国際展示会視察を通じ、東南アジア市場の設備環境・製造ニーズ・技術指導の展開可能性を検証。</span>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-ph">
+            <strong>【写真・詳細 差し替え予定枠】</strong>
+            ホシザキベトナム スイーツワークショップ および<br>Facebook講師実績（ご提供素材・確認済み投稿を反映）
+          </div>
+          <div class="cap">
+            <span class="work-cat">海外ワークショップ・講師実績（素材確認中）</span>
+            <b>ベトナム技術指導 ＆ 各種セミナー・研修実績</b>
+            <span>確認済みの現場写真およびFacebook講師活動一覧を、ご提供・確認完了後に本エリアへ掲載します。</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="mid-cta-band">
+    <div class="inner">
+      <h2>貴社のスイーツ事業の課題、まずはお気軽にご相談ください</h2>
+      <p>商品開発・製造改善・厨房機器活用・研修講演まで、状況に合わせた最適なご支援と個別お見積りをご案内します。</p>
+      <div class="mid-cta-actions">
+        <a class="btn-gold" href="#contact">お問い合わせ・ご相談</a>
+        <a class="btn-ghost" href="#fee-guide">ご支援形態・料金方針を見る</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="movie">
+    <div class="inner">
+      <div class="video-box">
+        <div>
+          <span class="en">DOCUMENTARY MOVIE</span>
+          <h3>密着取材動画で見る、<br>松下純の仕事と想い</h3>
+          <p>YouTube「サトビズ・ドキュメンタリー」による密着取材『50歳・新米経営者「勝負の1日」に密着。』。現場での姿勢や支援にかける想いをご相談前の参考にぜひご覧ください。</p>
+          <a class="yt-link" href="https://youtu.be/R73o4L9PWn0" target="_blank" rel="noopener noreferrer">再生できない場合はYouTubeで直接視聴する ↗</a>
+        </div>
+        <div class="yt-facade" data-yt-facade="R73o4L9PWn0" role="button" tabindex="0" aria-label="YouTube動画『50歳・新米経営者「勝負の1日」に密着。』を再生">
+          <img src="images/yt-R73o4L9PWn0.jpg" alt="サトビズ・ドキュメンタリー 50歳・新米経営者「勝負の1日」に密着。" width="480" height="360">
+          <div class="yt-overlay"><span class="yt-play" aria-hidden="true">▶</span></div>
+          <div class="yt-title">50歳・新米経営者「勝負の1日」に密着。（サトビズ・ドキュメンタリー）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="white">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="en">FLOW</div>
+        <h2>ご相談から支援開始までの流れ</h2>
+      </div>
+      <div class="flow">
+        <div class="step"><div class="n">1</div><b>お問い合わせ</b><span>フォームよりご相談内容やご希望時期をお知らせください。</span></div>
+        <div class="step"><div class="n">2</div><b>ヒアリング</b><span>現状の課題、設備環境、目標などを丁寧に伺います。</span></div>
+        <div class="step"><div class="n">3</div><b>ご提案・お見積り</b><span>ご支援内容・スケジュールと個別お見積りをご提示します。</span></div>
+        <div class="step"><div class="n">4</div><b>ご支援開始</b><span>試作・現場指導・研修など、現場に寄り添い伴走します。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="inner">
+      <div class="sec-head" style="text-align:center">
+        <div class="en">FAQ</div>
+        <h2>よくある質問</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>料金はどのように決まりますか？</summary>
+          <div class="faq-a">ご支援領域（商品開発・現場改善・機器活用・研修・海外支援）、期間、開発品目数や訪問回数に応じて最適に設計し、ヒアリング後に個別でお見積りいたします。</div>
+        </details>
+        <details class="faq-item">
+          <summary>単発のセミナー講師や展示会デモンストレーションのみの依頼も可能ですか？</summary>
+          <div class="faq-a">はい、可能です。企業様向けの技術研修・講演会、展示会ブースでの製菓デモンストレーションなど、単発のご依頼も承っております。</div>
+        </details>
+        <details class="faq-item">
+          <summary>関東圏以外の地方や、海外拠点への対応は可能ですか？</summary>
+          <div class="faq-a">日本全国および東南アジア（ベトナム等）をはじめとした海外拠点へのご支援実績・対応体制がございます。まずは対象地域とご要望をお知らせください。</div>
+        </details>
+        <details class="faq-item">
+          <summary>新商品開発や製造工程に関する秘密保持（NDA）には対応できますか？</summary>
+          <div class="faq-a">法人様・店舗様の機密情報やオリジナルレシピを厳重に取り扱います。必要に応じて秘密保持契約（NDA）の締結にも対応いたします。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="white">
+    <div class="inner">
+      <div class="sec-head" style="text-align:center">
+        <div class="en">CONTACT</div>
+        <h2>お問い合わせ・ご相談</h2>
+        <p style="margin-left:auto;margin-right:auto">商品開発、製造現場の改善、厨房機器の活用、技術研修・講演、海外展開など、スイーツ事業に関するご相談は下記フォームよりお寄せください。</p>
+      </div>
+      <div class="demo-alert">
+        <strong>【デザイン確認用プレビューフォーム】</strong>
+        本フォームはV2デザイン確認用のデモUIです。送信ボタンを押しても実際のメール送信は行われません。本番公開時に正式な送信APIおよび確認済み連絡先を接続します。
+      </div>
+      <form class="corp-form" data-demo-form novalidate>
+        <div class="form-row">
+          <label for="c-company">会社名・店舗名・団体名 <span class="req">必須</span></label>
+          <input id="c-company" name="company" type="text" required placeholder="例）株式会社〇〇〇〇">
+        </div>
+        <div class="form-row">
+          <label for="c-name">ご担当者様お名前 <span class="req">必須</span></label>
+          <input id="c-name" name="name" type="text" required placeholder="例）山田 太郎">
+        </div>
+        <div class="form-row">
+          <label for="c-email">メールアドレス <span class="req">必須</span></label>
+          <input id="c-email" name="email" type="email" required placeholder="例）name@example.com">
+        </div>
+        <div class="form-row">
+          <label for="c-tel">電話番号 <span class="opt">任意</span></label>
+          <input id="c-tel" name="tel" type="tel" placeholder="例）03-0000-0000">
+        </div>
+        <div class="form-row">
+          <label>ご相談内容の種別 <span class="opt">複数選択可</span></label>
+          <div class="check-grid">
+            <label><input type="checkbox" name="topic" value="スイーツ商品・メニュー開発"> スイーツ商品・メニュー開発</label>
+            <label><input type="checkbox" name="topic" value="製造現場・オペレーション改善"> 製造現場・オペレーション改善</label>
+            <label><input type="checkbox" name="topic" value="厨房機器の活用・導入支援"> 厨房機器の活用・導入支援</label>
+            <label><input type="checkbox" name="topic" value="技術研修・講演・セミナー"> 技術研修・講演・セミナー</label>
+            <label><input type="checkbox" name="topic" value="海外展開・人材育成支援"> 海外展開・人材育成支援</label>
+            <label><input type="checkbox" name="topic" value="サービス・お見積りのご相談"> サービス・お見積りのご相談</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="c-msg">ご相談内容 <span class="req">必須</span></label>
+          <textarea id="c-msg" name="message" required maxlength="2000" data-char-target="c-char" placeholder="課題やご希望の支援内容、実施時期の目安などをご記入ください。"></textarea>
+          <div id="c-char" class="char-count">0 / 2000</div>
+        </div>
+        <button type="submit" class="form-submit">入力内容を確認する（プレビューデモ）</button>
+        <div class="demo-status" data-demo-status role="status" tabindex="-1" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="font-weight:700;color:#fff;font-size:15px">株式会社パスサポート ／ 代表取締役 松下 純</div>
+  <div class="footer-links">
+    <a href="#issues">解決できる課題</a>
+    <a href="#service">サービス・料金</a>
+    <a href="#profile">代表紹介</a>
+    <a href="#works">活動・実績</a>
+    <a href="#movie">密着動画</a>
+    <a href="#faq">よくある質問</a>
+    <a href="#contact">お問い合わせ</a>
+  </div>
+  <div><a class="back" href="index.html">← 3案比較ページ（V2）へ戻る</a>　｜　C案 V2 BUSINESS SOLUTION</div>
+</footer>
+
+<div class="sp-sticky-bar" aria-label="クイックアクション">
+  <a class="bar-fee" href="#fee-guide">サービス・料金</a>
+  <a class="bar-contact" href="#contact">お問い合わせ・ご相談</a>
+</div>
+
+<script src="shared/v2-interactive.js"></script>
+</body>
+</html>

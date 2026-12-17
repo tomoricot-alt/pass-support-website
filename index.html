@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ホームページ新デザイン 3案比較（V2改修版）｜株式会社パスサポート様 ご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#2b2620;--sub:#6c6356;--line:#e2dcd1;--bg:#faf8f4;--gold:#96723a;--navy:#1d273b}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;overflow-x:clip}
+img{max-width:100%;display:block}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:200;text-decoration:none}
+.skip-link:focus{left:12px;top:12px}
+header.top{padding:56px 24px 36px;text-align:center;border-bottom:1px solid var(--line);background:#fff}
+header.top .pill{
+  display:inline-block;background:#f4ede0;color:var(--gold);border:1px solid #dccba9;
+  font-size:12px;font-weight:700;letter-spacing:.16em;padding:4px 14px;border-radius:99px;margin-bottom:12px;
+}
+header.top .for{font-size:13px;letter-spacing:.2em;color:var(--sub);font-weight:700}
+header.top h1{font-family:"Shippori Mincho",serif;font-size:clamp(26px,4.6vw,40px);font-weight:800;margin:10px 0 12px;line-height:1.4}
+header.top p{color:var(--sub);font-size:14.5px;max-width:680px;margin:0 auto}
+.top-links{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.top-links a{
+  display:inline-block;padding:10px 18px;border-radius:4px;text-decoration:none;
+  font-size:13.5px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+}
+.top-links a.compare-link{background:var(--navy);color:#fff;border-color:var(--navy)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+.v2-summary{
+  margin-top:34px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:6px;padding:22px 24px;
+}
+.v2-summary h2{font-family:"Shippori Mincho",serif;font-size:18px;margin-bottom:10px}
+.v2-summary ul{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;list-style:none;font-size:13.5px;color:#464037}
+.v2-summary ul li{padding-left:18px;position:relative}
+.v2-summary ul li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:36px 0 44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(58,44,36,.1)}
+.card img{width:100%;height:220px;object-fit:cover}
+.card.b img{object-position:38% 58%}
+.card.c img{object-position:45% 58%}
+.card .body{padding:24px 22px 26px;display:flex;flex-direction:column;flex:1}
+.card .plan{font-size:12px;letter-spacing:.18em;font-weight:700}
+.card.a .plan{color:#8e6d39}.card.b .plan{color:#9c6639}.card.c .plan{color:#1d273b}
+.card h2{font-family:"Shippori Mincho",serif;font-size:21px;margin:6px 0 4px}
+.card .en{font-size:12.5px;color:var(--sub);margin-bottom:12px;font-weight:500}
+.card p{font-size:13.5px;color:#4a443c;flex:1}
+.card ul{list-style:none;margin:14px 0 20px;font-size:13px}
+.card ul li{padding:5px 0 5px 16px;position:relative;border-bottom:1px dashed var(--line)}
+.card ul li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.btn{display:block;text-align:center;padding:13px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14.5px}
+.card.a .btn{background:#3a2c24;color:#fff}
+.card.b .btn{background:#22201d;color:#fff}
+.card.c .btn{background:#1d273b;color:#fff}
+
+section.block{padding:16px 0 48px}
+section.block h3{font-family:"Shippori Mincho",serif;font-size:23px;text-align:center;margin-bottom:8px}
+section.block .lead{text-align:center;color:var(--sub);font-size:14px;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+th{background:#f3eee4;font-weight:700;white-space:nowrap}
+td:first-child{font-weight:700;background:#fbf9f5;white-space:nowrap}
+
+.form-box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 26px;max-width:760px;margin:0 auto}
+.form-box label{display:block;font-weight:700;font-size:14px;margin:16px 0 8px}
+.form-box label:first-child{margin-top:0}
+.radios{display:flex;gap:12px;flex-wrap:wrap}
+.radios label{margin:0;font-weight:500}
+.radios input{margin-right:6px}
+textarea{width:100%;min-height:110px;border:1px solid #cfc7b8;border-radius:4px;padding:12px;font-family:inherit;font-size:14px;line-height:1.7}
+.copy-btn{margin-top:18px;width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:4px;font-size:15.5px;font-weight:700;cursor:pointer}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+#copied{display:none;margin-top:12px;color:#2e7d32;font-weight:700;font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;font-size:12.5px;color:var(--sub)}
+
+@media (max-width:860px){
+  .v2-summary ul{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  th,td{padding:9px;font-size:12.5px}
+  td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="top">
+  <div class="pill">V2 改修版レビュー用プレビュー</div>
+  <div class="for">株式会社パスサポート 松下純 様 ご提案資料</div>
+  <h1>ホームページ 新デザイン 3案（V2）</h1>
+  <p>参考サイト2件（会計レスキュー様・目黒誠一様）のビジュアル調査結果をもとに、A・B・C各案それぞれの世界観を保ちながら、事業理解・サービス＆料金導線・実写実績・スマートフォン操作性を大幅に改修しました。</p>
+  <nav class="top-links" aria-label="クイック比較ナビ">
+    <a href="a.html">A案 V2 を見る</a>
+    <a href="b.html">B案 V2 を見る</a>
+    <a href="c.html">C案 V2 を見る（推奨）</a>
+    <a class="compare-link" href="compare.html">Before / After 比較画像を見る →</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="v2-summary">
+    <h2>V1 → V2 共通の主な改修ポイント</h2>
+    <ul>
+      <li>ファーストビューで「スイーツ事業アドバイザー」の専門領域と2大ボタンを明示</li>
+      <li>具体金額を出さずに支援形態・個別見積方針を伝える「サービス・料金」導線を新設</li>
+      <li>代表・松下様のFABEX 2025実演実写と確認済み受賞歴・講師実績を反映</li>
+      <li>未確認写真・Facebook講師実績は差し替え前提枠として誠実に構造化</li>
+      <li>5カードの不均等グリッド・不自然な日本語改行（PC/SP）をすべて解消</li>
+      <li>YouTube動画の初期空白を解消するサムネイル再生方式＋直接リンクを実装</li>
+      <li>SP専用ナビ（ドロワー／2段バー）＋下部固定CTA＋プレビュー用フォームを実装</li>
+      <li>未確認の「無料」表現や架空実績を排除し、承認前提の安全な内容へ統一</li>
+    </ul>
+  </div>
+
+  <div class="cards">
+    <article class="card a">
+      <img src="images/9bd1bc326664117da777.jpg" alt="A案 V2 イメージ">
+      <div class="body">
+        <div class="plan">A案 V2</div>
+        <h2>PREMIUM PATISSERIE</h2>
+        <div class="en">一流の製菓技術と、上質なブランド品格</div>
+        <p>カカオブラウン・クリーム・ゴールド・明朝体の静謐な品格を維持しつつ、FVの2ボタン導線、3＋2対称サービスカード、確認済み経歴・受賞歴、1＋4のFABEX実績ギャラリーを統合しました。</p>
+        <ul>
+          <li>FVに2ボタン＋ショコラ＆松下様実写の2枚組</li>
+          <li>サービス5枚目の巨大空き地を完全解消</li>
+          <li>動画と問い合わせの背景分離＋SPメニュー完備</li>
+        </ul>
+        <a class="btn" href="a.html">A案 V2 を確認する →</a>
+      </div>
+    </article>
+
+    <article class="card b">
+      <img src="images/884ff86759d32598b775.webp" alt="B案 V2 イメージ：実演中の松下純様">
+      <div class="body">
+        <div class="plan">B案 V2</div>
+        <h2>DOCUMENTARY &amp; HUMAN</h2>
+        <div class="en">松下純という人物と、30年の物語</div>
+        <p>雑誌の特集記事のような編集デザインを保ちながら、FVに代表実写と2ボタンを配置。物語の直前に「依頼できる5領域＆料金方針」を先行提示し、SP用の常時表示リボン＋ドロワーも実装しました。</p>
+        <ul>
+          <li>FVを汎用講堂から代表・松下様の実写へ刷新</li>
+          <li>長文ストーリー前に5業務と料金方針を明示</li>
+          <li>SPナビゼロを解消（常時リボン＋ドロワー）</li>
+        </ul>
+        <a class="btn" href="b.html">B案 V2 を確認する →</a>
+      </div>
+    </article>
+
+    <article class="card c">
+      <img src="images/e6c0bdc6343317628206.webp" alt="C案 V2 イメージ：FABEX 2025実演解説">
+      <div class="body">
+        <div class="plan">C案 V2</div>
+        <h2>BUSINESS SOLUTION</h2>
+        <div class="en">法人向け課題解決と、スイーツ領域の温かみ</div>
+        <p>法人担当者が1秒で依頼内容を把握できる営業骨格を維持しつつ、FV改行崩れ・課題/サービス5カードの不均衡を一掃。見出し明朝＋ウォームアイボリー背景でスイーツ領域らしい品格を加えました。</p>
+        <ul>
+          <li>PC/SPのFV改行崩れ＆カタカナ分断を完全修正</li>
+          <li>中間CTA・相談の流れ・FAQ・6項目フォーム完備</li>
+          <li>1＋4枚の実写FABEXギャラリー＆受賞・講師表</li>
+        </ul>
+        <a class="btn" href="c.html">C案 V2 を確認する →</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="block">
+    <h3>3案（V2）の比較表</h3>
+    <p class="lead">3案それぞれ異なる世界観を維持しつつ、共通品質基準（導線・実績・SP操作性）を揃えています。</p>
+    <div style="overflow-x:auto">
+      <table>
+        <tr>
+          <th>比較軸</th>
+          <th>A案 V2｜PREMIUM PATISSERIE</th>
+          <th>B案 V2｜DOCUMENTARY &amp; HUMAN</th>
+          <th>C案 V2｜BUSINESS SOLUTION</th>
+        </tr>
+        <tr>
+          <td>世界観・強み</td>
+          <td>ホテル品質の高級感・余白・洗練されたブランド格調</td>
+          <td>30年の物語・50歳の独立・人柄による指名信頼</td>
+          <td>課題共感〜解決〜FAQまで備えた法人向け営業導線</td>
+        </tr>
+        <tr>
+          <td>配色・書体</td>
+          <td>アイボリー×クリーム×カカオ×ゴールド／Shippori Mincho</td>
+          <td>生成り紙色×濃墨×アンバー／Noto Serif JP</td>
+          <td>ウォームネイビー×アイボリー×ゴールド／Mincho＋Noto Sans</td>
+        </tr>
+        <tr>
+          <td>サービス・料金</td>
+          <td>3＋2対称カード＋4形態の個別見積ガイド</td>
+          <td>物語前の5業務リスト＋4形態の個別見積ボックス</td>
+          <td>課題5選→3＋2サービスカード→4形態の個別見積パネル</td>
+        </tr>
+        <tr>
+          <td>実績・プロフィール</td>
+          <td>代表実写＋3連KPI＋経歴・受賞2列表＋FABEX 1＋4ギャラリー</td>
+          <td>代表実写FV＋2章の物語＋詳細年表＋受賞・講師2列表＋現場記録</td>
+          <td>代表実写FV＆プロフィール＋経歴・受賞2列表＋FABEX 1＋4ギャラリー</td>
+        </tr>
+        <tr>
+          <td>SPナビ設計</td>
+          <td>ハンバーガー＋ドロワー＋下部固定2ボタンバー</td>
+          <td>常時表示4項目リボン＋ハンバーガー＋下部固定2ボタンバー</td>
+          <td>ハンバーガー＋ドロワー＋下部固定2ボタンバー</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>レビュー・フィードバック用メモコピー</h3>
+    <p class="lead">社内確認や松下様からのご感想をまとめてクリップボードへコピーできます（外部送信はありません）。</p>
+    <div class="form-box">
+      <label>候補として近いデザイン案</label>
+      <div class="radios">
+        <label><input type="radio" name="plan" value="A案 V2 PREMIUM PATISSERIE">A案 V2</label>
+        <label><input type="radio" name="plan" value="B案 V2 DOCUMENTARY & HUMAN">B案 V2</label>
+        <label><input type="radio" name="plan" value="C案 V2 BUSINESS SOLUTION">C案 V2</label>
+        <label><input type="radio" name="plan" value="複数案の要素を組み合わせたい">複数案の組み合わせ希望</label>
+      </div>
+      <label for="wish">修正希望・気になった点（自由記入）</label>
+      <textarea id="wish" placeholder="例：C案 V2の構成が分かりやすく、配色はA案寄りにもう少し温かくしたいです。"></textarea>
+      <button class="copy-btn" type="button" onclick="copyResult()">確認メモをコピーする</button>
+      <div id="copied" role="status">✓ コピーしました。チャット・LINE等へ貼り付けてご共有ください。</div>
+      <p class="note">※本ページには送信機能はありません。コピーした内容を貼り付けてご利用ください。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  株式会社パスサポート様 ホームページリニューアル V2デザイン比較（レビュー用プレビュー）<br>
+  制作：TOMORI -CREATIVE OFFICE- ／ 指示ID：AIH-20261130-PASS-3DESIGN-V2-001
+</footer>
+
+<script>
+function copyResult(){
+  var plan=document.querySelector('input[name="plan"]:checked');
+  var wish=document.getElementById('wish').value.trim();
+  var text="【パスサポート V2レビューメモ】\n選択案："+(plan?plan.value:"（未選択）")+"\nコメント："+(wish?wish:"（記入なし）");
+  function done(){document.getElementById('copied').style.display='block';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){alert(text);}
+    document.body.removeChild(ta);
+  }
+}
+</script>
+</body>
+</html>

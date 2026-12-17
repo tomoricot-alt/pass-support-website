@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>B案 V2 DOCUMENTARY &amp; HUMAN｜株式会社パスサポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#f7f5f0;
+  --paper-alt:#efebe2;
+  --white:#ffffff;
+  --ink:#22201d;
+  --ink-soft:#3d3932;
+  --sub:#615a4f;
+  --accent:#9c6639;
+  --accent-dark:#7b4d27;
+  --line:#d8d1c4;
+  --serif:"Noto Serif JP","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  line-height:1.9;overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{text-wrap:balance;line-break:strict}
+.nb{display:inline-block}
+.br-sp{display:none}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:200}
+.skip-link:focus{left:12px;top:12px}
+
+/* Masthead */
+.masthead-wrap{
+  position:sticky;top:0;z-index:60;background:rgba(247,245,240,.96);
+  backdrop-filter:blur(6px);border-bottom:3px double var(--ink);
+}
+.masthead{
+  max-width:1180px;margin:0 auto;padding:14px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.masthead-brand{text-decoration:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.masthead-brand .brand{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.08em}
+.masthead-brand .role-tag{font-size:11.5px;color:var(--accent-dark);font-weight:700;letter-spacing:.08em}
+.masthead nav{display:flex;align-items:center;gap:20px}
+.masthead nav a{text-decoration:none;font-size:13px;font-weight:500;color:var(--ink)}
+.masthead nav a:hover{color:var(--accent)}
+.masthead nav a.nav-cta{
+  background:var(--ink);color:#fff;padding:8px 16px;font-weight:700;letter-spacing:.06em;white-space:nowrap;
+}
+.masthead nav a.nav-cta:hover{background:var(--accent-dark);color:#fff}
+.sp-menu-btn{
+  display:none;background:none;border:1px solid var(--ink);color:var(--ink);
+  min-width:44px;min-height:40px;padding:0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+}
+
+/* SP Always-Visible 2-tier Editorial Ribbon (inspired by smeguro.com, B-plan styling) */
+.sp-ribbon{display:none;border-top:1px solid var(--line)}
+.sp-ribbon-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper-alt);border-bottom:1px solid var(--line)}
+.sp-ribbon-row a{
+  text-align:center;text-decoration:none;font-size:12px;font-weight:700;
+  padding:10px 4px;color:var(--ink);border-right:1px solid var(--line);white-space:nowrap;
+}
+.sp-ribbon-row a:last-child{border-right:none}
+
+/* SP Drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(20,18,15,.48);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-backdrop.is-open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);
+  background:var(--paper);z-index:100;padding:24px;
+  transform:translateX(100%);transition:transform .28s ease;
+  border-left:3px double var(--ink);display:flex;flex-direction:column;
+}
+.drawer.is-open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawer-close{background:none;border:1px solid var(--ink);width:38px;height:38px;font-size:20px;cursor:pointer}
+.drawer-nav{display:flex;flex-direction:column;margin-top:10px}
+.drawer-nav a{
+  text-decoration:none;padding:14px 4px;border-bottom:1px solid var(--line);
+  font-family:var(--serif);font-weight:700;font-size:15.5px;
+}
+.drawer-cta{
+  margin-top:22px;display:block;text-align:center;background:var(--ink);color:#fff;
+  text-decoration:none;padding:14px;font-weight:700;font-size:14px;letter-spacing:.08em;
+}
+
+/* Hero */
+.hero{
+  max-width:1180px;margin:0 auto;padding:52px 24px 48px;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;
+}
+.hero .kicker{
+  color:var(--accent-dark);font-weight:700;font-size:13px;letter-spacing:.18em;
+  border-top:2px solid var(--accent);display:inline-block;padding-top:8px;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(30px,4.5vw,52px);line-height:1.36;margin:16px 0 18px;
+}
+.hero .lead{font-size:15.5px;color:var(--ink-soft);max-width:36em}
+.hero .byline{
+  margin-top:20px;font-size:13px;color:var(--sub);
+  border-top:1px solid var(--line);padding-top:12px;
+}
+.hero-cta-row{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap}
+.btn-ink{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;text-decoration:none;
+  padding:14px 28px;font-size:14px;font-weight:700;letter-spacing:.08em;white-space:nowrap;
+  border:1px solid var(--ink);
+}
+.btn-ink:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn-paper{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:var(--ink);text-decoration:none;
+  padding:14px 24px;font-size:14px;font-weight:700;letter-spacing:.08em;white-space:nowrap;
+  border:1px solid var(--ink);
+}
+.btn-paper:hover{background:var(--paper-alt)}
+.hero figure{background:var(--white);border:1px solid var(--line);padding:10px}
+.hero figure img{width:100%;height:440px;object-fit:cover;object-position:38% 58%}
+.hero figcaption{font-size:12px;color:var(--sub);padding-top:10px;line-height:1.6}
+
+/* Upfront Services & Fee Summary Band (Before Story) */
+.svc-band{
+  background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:64px 24px;
+}
+.svc-band-inner{max-width:1080px;margin:0 auto}
+.ed-head{margin-bottom:30px}
+.ed-head .no{font-family:var(--serif);color:var(--accent-dark);font-size:13px;font-weight:700;letter-spacing:.26em}
+.ed-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.4vw,34px);margin:8px 0 10px;line-height:1.4}
+.ed-head p{font-size:14.5px;color:var(--sub);max-width:700px}
+
+.svc-list{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;
+  border-top:2px solid var(--ink);
+}
+.svc-item{
+  display:grid;grid-template-columns:46px 1fr;gap:14px;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.svc-item:last-child{grid-column:1 / -1}
+.svc-item .n{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--accent);line-height:1.1}
+.svc-item h3{font-family:var(--serif);font-size:17.5px;font-weight:700;margin-bottom:4px}
+.svc-item p{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
+
+.fee-box{
+  margin-top:34px;background:var(--paper);border:1px solid var(--ink);padding:28px 30px;
+}
+.fee-box-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.fee-box-top h3{font-family:var(--serif);font-size:20px;font-weight:900}
+.fee-box-top p{font-size:13.5px;color:var(--ink-soft);max-width:680px;margin-top:6px}
+.fee-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fee-col{background:var(--white);border:1px solid var(--line);padding:16px 14px}
+.fee-col strong{display:block;font-family:var(--serif);font-size:14.5px;margin-bottom:6px;color:var(--ink)}
+.fee-col span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.fee-col em{display:block;font-style:normal;margin-top:10px;font-size:12px;font-weight:700;color:var(--accent-dark)}
+
+/* Editorial Chapters */
+.chapter{max-width:860px;margin:0 auto;padding:64px 24px 12px}
+.chapter .no{font-family:var(--serif);color:var(--accent-dark);font-size:13.5px;font-weight:700;letter-spacing:.28em}
+.chapter h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.6vw,34px);margin:10px 0 22px;line-height:1.45}
+.chapter p{font-size:15.5px;color:#33302a;margin-bottom:1.25em}
+.chapter p.dropcap::first-letter{
+  font-family:var(--serif);font-size:2.5em;font-weight:900;float:left;
+  line-height:1;padding:4px 10px 0 0;color:var(--accent);
+}
+.pull{
+  font-family:var(--serif);font-size:clamp(19px,3vw,26px);font-weight:700;
+  line-height:1.7;border-left:4px solid var(--accent);padding:6px 0 6px 22px;
+  margin:32px 0;color:#2b2620;
+}
+
+.wide-img{max-width:1080px;margin:32px auto;padding:0 24px}
+.wide-img-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.wide-img figure{background:var(--white);border:1px solid var(--line);padding:8px}
+.wide-img img{width:100%;height:340px;object-fit:cover}
+.wide-img figcaption{font-size:12px;color:var(--sub);padding-top:8px;line-height:1.55}
+
+/* Timeline & Credentials */
+.timeline-sec{max-width:960px;margin:36px auto 0;padding:24px 24px 36px}
+.timeline dl{border-top:2px solid var(--ink)}
+.timeline .row{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.timeline dt{font-family:var(--serif);font-weight:700;color:var(--accent-dark);font-size:15.5px}
+.timeline dd{font-size:14.5px;color:#33302a}
+.timeline dd b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+
+.ed-cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.ed-cred{background:var(--white);border:1px solid var(--line);padding:22px 24px}
+.ed-cred h3{font-family:var(--serif);font-size:16px;font-weight:900;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:12px}
+.ed-cred ul{list-style:none;font-size:13px;color:var(--ink-soft)}
+.ed-cred ul li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.ed-cred ul li:last-child{border-bottom:none}
+
+/* Mid CTA Ribbon (Natural editorial callout) */
+.mid-cta{
+  max-width:960px;margin:20px auto 0;padding:0 24px;
+}
+.mid-cta-box{
+  background:var(--ink);color:#fff;padding:30px 34px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.mid-cta-box h3{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:4px}
+.mid-cta-box p{font-size:13.5px;color:#d6d0c6}
+.btn-amber{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent);color:#fff;text-decoration:none;
+  padding:14px 26px;font-size:14px;font-weight:700;letter-spacing:.08em;white-space:nowrap;
+}
+.btn-amber:hover{background:var(--accent-dark)}
+
+/* Works Strip (Real photos + honest placeholder) */
+.works-sec{max-width:1120px;margin:48px auto 0;padding:0 24px}
+.works-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.works-strip figure{background:var(--white);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column}
+.works-strip img{width:100%;height:200px;object-fit:cover}
+.works-strip figcaption{font-size:13px;padding:12px 4px 4px;color:var(--ink-soft)}
+.works-strip figcaption b{font-family:var(--serif);display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.works-placeholder{
+  height:200px;background:repeating-linear-gradient(135deg,#f4efe6,#f4efe6 10px,#ebe4d7 10px,#ebe4d7 20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:16px;color:var(--sub);font-size:12px;line-height:1.6;
+}
+.works-placeholder strong{font-family:var(--serif);color:var(--ink);font-size:13.5px;margin-bottom:4px}
+
+/* Video Section */
+.video-sec{max-width:960px;margin:0 auto;padding:64px 24px 36px}
+.video-frame{border:2px solid var(--ink);padding:10px;background:var(--white)}
+.yt-facade{position:relative;aspect-ratio:16/9;background:#1a1815;overflow:hidden;cursor:pointer}
+.yt-facade img{width:100%;height:100%;object-fit:cover}
+.yt-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,18,15,.8) 0%,rgba(20,18,15,.22) 60%,rgba(20,18,15,.15) 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.yt-play{
+  width:74px;height:74px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s;
+}
+.yt-facade:hover .yt-play{transform:scale(1.08)}
+.yt-title{
+  position:absolute;left:18px;right:18px;bottom:14px;color:#fff;
+  font-family:var(--serif);font-size:clamp(14px,2vw,18px);font-weight:700;
+}
+.yt-facade iframe{width:100%;height:100%;border:0}
+.video-sec .cap{font-size:13.5px;color:var(--sub);margin-top:14px;text-align:center}
+.video-sec .cap a{color:var(--accent-dark);font-weight:700}
+
+/* Contact Section */
+.contact-sec{
+  border-top:3px double var(--ink);max-width:860px;margin:28px auto 0;padding:56px 24px 68px;
+}
+.contact-head{text-align:center;margin-bottom:28px}
+.contact-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.6vw,34px);margin-bottom:10px}
+.contact-head p{color:var(--ink-soft);font-size:14.5px}
+.demo-note{
+  background:var(--white);border:1px solid var(--accent);border-left:4px solid var(--accent);
+  padding:14px 16px;font-size:13px;color:var(--ink-soft);margin-bottom:24px;
+}
+.ed-form{background:var(--white);border:1px solid var(--line);padding:34px 32px}
+.form-row{margin-bottom:18px}
+.form-row label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:7px}
+.req{background:var(--accent);color:#fff;font-size:10.5px;padding:1px 7px}
+.opt{background:var(--paper-alt);color:var(--sub);font-size:10.5px;padding:1px 7px;font-weight:500}
+.ed-form input[type="text"],
+.ed-form input[type="email"],
+.ed-form input[type="tel"],
+.ed-form textarea{
+  width:100%;padding:11px 13px;border:1px solid #cbc3b4;font-family:var(--sans);font-size:14.5px;color:var(--ink);
+}
+.ed-form textarea{min-height:125px;resize:vertical}
+.char-count{text-align:right;font-size:11.5px;color:var(--sub);margin-top:4px}
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}
+.check-grid label{font-weight:400;margin:0;cursor:pointer;font-size:13px}
+.form-submit{
+  width:100%;padding:15px;background:var(--ink);color:#fff;border:none;
+  font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.1em;cursor:pointer;
+}
+.form-submit:hover{background:var(--accent-dark)}
+.demo-status{margin-top:16px;padding:15px 16px;background:var(--paper);border:1px solid var(--accent);font-size:13.5px;line-height:1.75}
+
+footer{border-top:1px solid var(--line);padding:34px 24px 44px;text-align:center;font-size:12.5px;color:var(--sub)}
+footer a{color:var(--accent-dark)}
+
+/* SP Sticky Bottom Bar */
+.sp-sticky-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;
+  background:var(--white);border-top:2px solid var(--ink);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;
+}
+.sp-sticky-bar a{
+  flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:12px 6px;white-space:nowrap;
+}
+.sp-sticky-bar .bar-fee{border:1px solid var(--ink);color:var(--ink);background:var(--paper)}
+.sp-sticky-bar .bar-contact{background:var(--ink);color:#fff}
+
+@media (max-width:960px){
+  .fee-cols{grid-template-columns:repeat(2,1fr)}
+  .wide-img-grid{grid-template-columns:1fr}
+  .works-strip{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  body{padding-bottom:74px}
+  .br-sp{display:inline}
+  .masthead{padding:12px 16px}
+  .masthead nav{display:none}
+  .sp-menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .sp-ribbon{display:block}
+  .sp-sticky-bar{display:flex}
+  .hero{grid-template-columns:1fr;padding:30px 18px 34px;gap:24px}
+  .hero h1{font-size:30px}
+  .hero-cta-row{flex-direction:column}
+  .hero-cta-row a{width:100%}
+  .hero figure img{height:300px}
+  .svc-band{padding:48px 18px}
+  .svc-list{grid-template-columns:1fr}
+  .fee-box{padding:22px 18px}
+  .fee-cols{grid-template-columns:1fr}
+  .chapter{padding:48px 18px 8px}
+  .chapter p.dropcap::first-letter{font-size:2.0em}
+  .wide-img{padding:0 18px}
+  .wide-img img{height:240px}
+  .timeline-sec{padding:20px 18px 28px}
+  .timeline .row{grid-template-columns:1fr;gap:4px}
+  .ed-cred-grid{grid-template-columns:1fr}
+  .mid-cta{padding:0 18px}
+  .mid-cta-box{padding:24px 20px}
+  .btn-amber{width:100%}
+  .works-sec{padding:0 18px}
+  .video-sec{padding:48px 18px 24px}
+  .contact-sec{padding:44px 18px 52px}
+  .ed-form{padding:24px 18px}
+  .check-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="masthead-wrap">
+  <div class="masthead">
+    <a class="masthead-brand" href="#top">
+      <span class="brand">PASS SUPPORT</span>
+      <span class="role-tag">スイーツ事業アドバイザー</span>
+    </a>
+    <nav aria-label="メインナビゲーション">
+      <a href="#service">サービス・料金</a>
+      <a href="#story">物語</a>
+      <a href="#career">経歴・実績</a>
+      <a href="#movie">密着動画</a>
+      <a class="nav-cta" href="#contact">お問い合わせ・ご相談</a>
+    </nav>
+    <button type="button" class="sp-menu-btn" data-drawer-open aria-expanded="false" aria-controls="b-drawer" aria-label="メニューを開く">MENU</button>
+  </div>
+  <nav class="sp-ribbon" aria-label="モバイルクイックナビ">
+    <div class="sp-ribbon-row">
+      <a href="#service">サービス・料金</a>
+      <a href="#story">30年の物語</a>
+      <a href="#career">経歴・実績</a>
+      <a href="#movie">密着動画</a>
+    </div>
+  </nav>
+</div>
+
+<div class="drawer-backdrop" data-drawer-backdrop></div>
+<aside id="b-drawer" class="drawer" data-drawer aria-hidden="true" aria-label="モバイルメニュー">
+  <div class="drawer-head">
+    <strong style="font-family:var(--serif);font-size:15px">PASS SUPPORT</strong>
+    <button type="button" class="drawer-close" data-drawer-close aria-label="メニューを閉じる">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#service">依頼できること・料金方針</a>
+    <a href="#story">CHAPTER 01：現場を支える側へ</a>
+    <a href="#vietnam">CHAPTER 02：アジアへの挑戦</a>
+    <a href="#career">経歴・受賞・講師実績</a>
+    <a href="#works">活動記録</a>
+    <a href="#movie">密着取材動画</a>
+  </nav>
+  <a class="drawer-cta" href="#contact" data-drawer-close>お問い合わせ・ご相談</a>
+</aside>
+
+<main id="main">
+  <header id="top" class="hero">
+    <div>
+      <span class="kicker">特集 ― スイーツ事業アドバイザー、50歳の独立</span>
+      <h1>
+        <span class="nb">スイーツの技術を、</span><br>
+        <span class="nb">事業の力に。</span><br>
+        <span class="nb">松下純、</span><span class="nb">30年の仕事。</span>
+      </h1>
+      <p class="lead">京王プラザホテル製菓調理長として約20年。厨房機器メーカーで全国年間30回のセミナー講師・技術指導を約10年。製菓現場と機器の両面を知る松下純が、商品開発・製造現場改善・技術研修・海外展開まで伴走します。</p>
+      <div class="byline">
+        <span class="nb">株式会社パスサポート 代表取締役 松下 純</span> ／ <span class="nb">2024年4月 設立</span>
+      </div>
+      <div class="hero-cta-row">
+        <a class="btn-ink" href="#contact">お問い合わせ・ご相談</a>
+        <a class="btn-paper" href="#fee-guide">サービス・料金を見る</a>
+      </div>
+    </div>
+    <figure>
+      <img src="images/884ff86759d32598b775.webp" alt="展示会で製菓デモンストレーションを行う松下純">
+      <figcaption>FABEX 2025 実演デモンストレーションより。技術は、現場でこそ受け継がれる。（代表・松下 純）</figcaption>
+    </figure>
+  </header>
+
+  <section id="service" class="svc-band">
+    <div class="svc-band-inner">
+      <div class="ed-head">
+        <div class="no">SERVICES &amp; FEE GUIDE</div>
+        <h2>松下純に、依頼できること</h2>
+        <p>物語の前に、まずはパスサポートがお力になれる5つの支援領域と料金の考え方をご案内します。</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc-item">
+          <div class="n">01</div>
+          <div>
+            <h3>スイーツ商品・メニュー開発</h3>
+            <p>ホテル水準のレシピ設計から原価調整・量産を見据えた商品化まで、売れるスイーツづくりを伴走支援します。</p>
+          </div>
+        </div>
+        <div class="svc-item">
+          <div class="n">02</div>
+          <div>
+            <h3>製造現場・オペレーション改善</h3>
+            <p>製造工程・仕込み手順・動線を見直し、品質の安定化、属人化の解消、ロス削減を目指します。</p>
+          </div>
+        </div>
+        <div class="svc-item">
+          <div class="n">03</div>
+          <div>
+            <h3>厨房機器の活用・導入支援</h3>
+            <p>厨房機器メーカー10年の知見をもとに、焼成検証・機種選定から現場での使いこなし定着まで支援します。</p>
+          </div>
+        </div>
+        <div class="svc-item">
+          <div class="n">04</div>
+          <div>
+            <h3>技術研修・講演・セミナー</h3>
+            <p>年間30回の全国講師実績を生かし、企業研修・製菓学校講義・展示会デモンストレーションに対応します。</p>
+          </div>
+        </div>
+        <div class="svc-item">
+          <div class="n">05</div>
+          <div>
+            <h3>海外展開・人材育成支援</h3>
+            <p>ベトナム等アジア市場での視察・指導経験をもとに、現地スタッフの技術習得と事業立ち上げを支援します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="fee-guide" class="fee-box">
+        <div class="fee-box-top">
+          <div>
+            <h3>ご支援形態と料金の考え方</h3>
+            <p>具体的な料金表は設けておりません。ご支援範囲・期間・規模に応じて最適な体制を設計し、<strong>個別にお見積り</strong>いたします。</p>
+          </div>
+          <a class="btn-ink" href="#contact">ご支援・お見積りを相談する</a>
+        </div>
+        <div class="fee-cols">
+          <div class="fee-col"><strong>スポット相談・現場診断</strong><span>商品・製造・機器活用の課題整理を単発で支援</span><em>料金：個別お見積り</em></div>
+          <div class="fee-col"><strong>商品開発・現場改善伴走</strong><span>開発〜オペレーション定着まで期間限定で伴走</span><em>料金：個別お見積り</em></div>
+          <div class="fee-col"><strong>研修・講演・展示会実演</strong><span>企業研修、学校講義、展示会ライブデモに対応</span><em>料金：個別お見積り</em></div>
+          <div class="fee-col"><strong>継続アドバイザリー</strong><span>月次での品質維持・新企画・人材育成を継続支援</span><em>料金：個別お見積り</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="chapter" id="story">
+    <div class="no">CHAPTER 01</div>
+    <h2>一流ホテルの厨房から、現場を支える側へ</h2>
+    <p class="dropcap">京王プラザホテルの製菓調理長として、約20年にわたり数えきれないほどのスイーツを生み出してきました。婚礼、宴会、レストラン——一流の現場が求めるのは、味の美しさだけではありません。再現性、段取り、そしてチームで品質を守り抜く力です。</p>
+    <p>その後、厨房機器メーカー・株式会社エフ・エム・アイで約10年、年間30回の全国セミナー講師・年間10回以上の展示会デモンストレーションを担当。イタリア・パドヴァのUNOX本社での研修を経て、全国の現場を歩くうちに見えてきたのは、「良い技術」と「良い機器」がそろっても、それを事業として回す仕組みがなければ続かない、という現実でした。</p>
+    <div class="pull">技術は、持っているだけでは価値にならない。<br>誰かの事業の中で生きてこそ、技術は力になる。</div>
+    <p>だからこそ50歳で独立し、2024年4月、株式会社パスサポートを設立しました。「Pass（つなぐ・架け橋）」と「Support（支える）」。製菓の現場と機器の両方を知る立場から、事業者の伴走者として支援を続けています。</p>
+  </article>
+
+  <div class="wide-img">
+    <div class="wide-img-grid">
+      <figure>
+        <img src="images/e6c0bdc6343317628206.webp" alt="FABEX 2025で来場者に向けて実演解説を行う松下純" style="object-position:45% 58%">
+        <figcaption>FABEX デザート・スイーツ＆ベーカリー展 2025（東京ビッグサイト）でのライブデモンストレーション。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/7e54d357c7467fe811b5.webp" alt="ベトナム・ホーチミン市の街並み（2024年12月視察）">
+        <figcaption>2024年12月、VIBS ベトナム国際ベーカリーショー視察で訪れたホーチミン市。</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <article class="chapter" id="vietnam">
+    <div class="no">CHAPTER 02</div>
+    <h2>アジアへ広がる、日本の製菓技術</h2>
+    <p class="dropcap">イタリア、フランス、台湾、中国、タイ、そしてベトナム。海外の展示会視察やホーチミンでの現地交流を通じて実感したのは、日本の繊細な製菓技術と品質管理に対するアジア市場の強い期待です。現地設備や食材事情を踏まえながら、確かな技術を次の担い手へ手渡していくこと——海外展開・人材育成支援は、パスサポートが大切にする挑戦のひとつです。</p>
+  </article>
+
+  <section class="timeline-sec" id="career">
+    <div class="ed-head">
+      <div class="no">CAREER &amp; CREDENTIALS</div>
+      <h2>松下純の歩み・受賞・講師実績</h2>
+    </div>
+    <div class="timeline">
+      <dl>
+        <div class="row"><dt>1994年〜2014年<br>（約20年）</dt><dd><b>株式会社 京王プラザホテル 製菓調理長</b>1994年入社、1997年多摩・製菓調理長就任。婚礼・レストラン洋菓子全般を統括し、2005年には京王百貨店初のスイーツイベントに抜擢出店。</dd></div>
+        <div class="row"><dt>2014年〜2024年<br>（約10年）</dt><dd><b>株式会社 エフ・エム・アイ コンサルティングチーム／シェフパティシエ</b>全国年間30回のセミナー講師・年間10回以上の展示会実演を担当。FMI UNOXチームリーダー（2019〜2021年）としてイタリアUNOX本社研修を修了。</dd></div>
+        <div class="row"><dt>2024年4月</dt><dd><b>株式会社パスサポート 設立（50歳で独立）</b>代表取締役として、商品開発・製造現場改善・厨房機器活用・技術研修・海外展開の支援を開始。</dd></div>
+        <div class="row"><dt>2024年12月〜2025年</dt><dd><b>ベトナム視察（VIBS 2024）・FABEX 2025 ライブ実演</b>国内外の展示会・現場へ活動の場を広げ、現場と機材をつなぐ実践支援を継続。</dd></div>
+      </dl>
+    </div>
+
+    <div class="ed-cred-grid">
+      <div class="ed-cred">
+        <h3>主なコンテスト受賞歴</h3>
+        <ul>
+          <li>2003年　第3回 KIRIクリームチーズコンテスト 銅賞</li>
+          <li>2008年　第6回 KIRIクリームチーズコンテスト 銅賞</li>
+          <li>2009年　第1回 カリフォルニアイチジクレシピコンテスト 第2位</li>
+          <li>2009年　第1回 北米ワイルドブルーベリーレシピコンテスト 銀賞</li>
+          <li>京王プラザホテル 社内賞4回・共同顧客満足度優秀賞 受賞</li>
+        </ul>
+      </div>
+      <div class="ed-cred">
+        <h3>講師・セミナー・活動実績</h3>
+        <ul>
+          <li>全国製菓・厨房機器セミナー講師（年間30回規模）</li>
+          <li>展示会デモンストレーション（年間10回以上／FABEX 2025 等）</li>
+          <li>海外展示会視察（イタリア・フランス・台湾・中国・タイ・ベトナム）</li>
+          <li>※Facebook公式の最新講師実績リストは確認・受領後に追記予定</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="mid-cta">
+    <div class="mid-cta-box">
+      <div>
+        <h3>商品開発・現場改善・研修のご相談を承っています</h3>
+        <p>ご支援内容やスケジュールに合わせた個別お見積りをご案内します。</p>
+      </div>
+      <a class="btn-amber" href="#contact">お問い合わせ・ご相談へ</a>
+    </div>
+  </div>
+
+  <section class="works-sec" id="works">
+    <div class="ed-head">
+      <div class="no">FIELD RECORD</div>
+      <h2>現場の記録</h2>
+    </div>
+    <div class="works-strip">
+      <figure>
+        <img src="images/0fc6e85d73901d96f4b4.webp" alt="FABEX 2025で焼成・展示したベリータルトとパンチングタルトリング">
+        <figcaption><b>FABEX 2025 焼成サンプル展示</b>デバイヤー パンチングタルトリングを用いたタルト焼成と精度検証</figcaption>
+      </figure>
+      <figure>
+        <img src="images/ac41250eb5f77fc922d3.webp" alt="スイートコーティングシステムでのアーモンドショコラ実演">
+        <figcaption><b>スイートコーティングシステム実演</b>アーモンドショコラの均一コーティングを1日2回ライブ実演</figcaption>
+      </figure>
+      <figure>
+        <div class="works-placeholder">
+          <strong>【写真・詳細 差し替え予定枠】</strong>
+          ホシザキベトナム ワークショップ＆<br>Facebook講師実績の写真をご提供後に反映
+        </div>
+        <figcaption><b>ベトナム技術指導・講師活動（素材確認中）</b>確認済みの実写素材およびFacebook実績を本番反映予定</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="video-sec" id="movie">
+    <div class="ed-head" style="text-align:center">
+      <div class="no">DOCUMENTARY FILM</div>
+      <h2>密着取材 ― 動画で見る松下純</h2>
+    </div>
+    <div class="video-frame">
+      <div class="yt-facade" data-yt-facade="R73o4L9PWn0" role="button" tabindex="0" aria-label="YouTube動画『50歳・新米経営者「勝負の1日」に密着。』を再生">
+        <img src="images/yt-R73o4L9PWn0.jpg" alt="サトビズ・ドキュメンタリー 50歳・新米経営者「勝負の1日」に密着。" width="480" height="360">
+        <div class="yt-overlay"><span class="yt-play" aria-hidden="true">▶</span></div>
+        <div class="yt-title">50歳・新米経営者「勝負の1日」に密着。（サトビズ・ドキュメンタリー）</div>
+      </div>
+    </div>
+    <p class="cap">
+      「サトビズ・ドキュメンタリー」密着取材（YouTube）— 仕事の現場と独立への思いが収められています。<br>
+      <a href="https://youtu.be/R73o4L9PWn0" target="_blank" rel="noopener noreferrer">再生できない場合はYouTubeで直接視聴する ↗</a>
+    </p>
+  </section>
+
+  <section class="contact-sec" id="contact">
+    <div class="contact-head">
+      <h2><span class="nb">まずは、</span><span class="nb">現場のお話を</span><br class="br-sp"><span class="nb">お聞かせください</span></h2>
+      <p>商品開発、製造現場の改善、厨房機器の活用、技術研修・講演など、スイーツ事業に関するご相談を承っています。</p>
+    </div>
+    <div class="demo-note">
+      <strong>【デザイン確認用プレビューフォーム】</strong>
+      本フォームは確認用のデモUIです。送信ボタンを押しても実際のメール送信は行われません。本番公開時に正式な送信機能を接続します。
+    </div>
+    <form class="ed-form" data-demo-form novalidate>
+      <div class="form-row">
+        <label for="b-company">会社名・店舗名・団体名 <span class="req">必須</span></label>
+        <input id="b-company" name="company" type="text" required placeholder="例）株式会社〇〇〇〇">
+      </div>
+      <div class="form-row">
+        <label for="b-name">お名前 <span class="req">必須</span></label>
+        <input id="b-name" name="name" type="text" required placeholder="例）山田 太郎">
+      </div>
+      <div class="form-row">
+        <label for="b-email">メールアドレス <span class="req">必須</span></label>
+        <input id="b-email" name="email" type="email" required placeholder="例）name@example.com">
+      </div>
+      <div class="form-row">
+        <label for="b-tel">電話番号 <span class="opt">任意</span></label>
+        <input id="b-tel" name="tel" type="tel" placeholder="例）03-0000-0000">
+      </div>
+      <div class="form-row">
+        <label>ご相談テーマ <span class="opt">複数選択可</span></label>
+        <div class="check-grid">
+          <label><input type="checkbox" name="topic" value="スイーツ商品・メニュー開発"> スイーツ商品・メニュー開発</label>
+          <label><input type="checkbox" name="topic" value="製造現場・オペレーション改善"> 製造現場・オペレーション改善</label>
+          <label><input type="checkbox" name="topic" value="厨房機器の活用・導入支援"> 厨房機器の活用・導入支援</label>
+          <label><input type="checkbox" name="topic" value="技術研修・講演・セミナー"> 技術研修・講演・セミナー</label>
+          <label><input type="checkbox" name="topic" value="海外展開・人材育成支援"> 海外展開・人材育成支援</label>
+          <label><input type="checkbox" name="topic" value="サービス・お見積りのご相談"> サービス・お見積りのご相談</label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="b-msg">ご相談内容 <span class="req">必須</span></label>
+        <textarea id="b-msg" name="message" required maxlength="2000" data-char-target="b-char" placeholder="ご相談の背景やご希望時期などをご記入ください。"></textarea>
+        <div id="b-char" class="char-count">0 / 2000</div>
+      </div>
+      <button type="submit" class="form-submit">入力内容を確認する（プレビューデモ）</button>
+      <div class="demo-status" data-demo-status role="status" tabindex="-1" hidden></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  株式会社パスサポート ／ 代表取締役 松下 純<br>
+  <a href="index.html">← 3案比較ページ（V2）へ戻る</a>　｜　B案 V2 DOCUMENTARY &amp; HUMAN
+</footer>
+
+<div class="sp-sticky-bar" aria-label="クイックアクション">
+  <a class="bar-fee" href="#fee-guide">サービス・料金</a>
+  <a class="bar-contact" href="#contact">お問い合わせ・ご相談</a>
+</div>
+
+<script src="shared/v2-interactive.js"></script>
+</body>
+</html>

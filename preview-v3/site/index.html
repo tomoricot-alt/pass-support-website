@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>株式会社パスサポート｜V3 3案比較ポータル（参考サイト指定・独立3案）</title>
+  <link rel="icon" href="/assets/img/34539ee6787ef365beb2.webp">
+  <meta name="description" content="株式会社パスサポートWebリニューアルV3比較ポータル。既存V2を保持したまま、参考サイト方向性に基づく完全独立3案（A案・B案・C案）を比較確認できます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --white: #ffffff;
+      --ink: #1b1917;
+      --sub: #57524b;
+      --muted: #78716c;
+      --line: #dfdad0;
+      --navy: #162a45;
+      --blue: #1e5fa8;
+      --crimson: #b83227;
+      --obsidian: #110f0d;
+      --amber: #c7a274;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--ink); color: #fff; padding: 10px 16px; z-index: 999; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 40px 20px 32px;
+      text-align: center;
+    }
+    .header-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .header-brand img { width: 32px; height: 25px; object-fit: contain; }
+    .header-brand span {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--sub);
+    }
+    .pill {
+      display: inline-block;
+      background: #ece8df; color: var(--ink);
+      border: 1px solid #d4cdc0;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 14px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: clamp(23px, 4vw, 35px);
+      font-weight: 800; line-height: 1.35; margin-bottom: 12px;
+    }
+    header p {
+      max-width: 760px; margin: 0 auto;
+      font-size: 14.5px; color: var(--sub);
+    }
+    .top-links {
+      margin-top: 22px;
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .top-links a {
+      text-decoration: none;
+      font-size: 13px; font-weight: 700;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .top-links a:hover { transform: translateY(-1px); opacity: 0.88; }
+    .top-links a.btn-a { background: #171717; color: #fff; border-color: #171717; }
+    .top-links a.btn-b { background: var(--obsidian); color: var(--amber); border-color: var(--amber); }
+    .top-links a.btn-c { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 72px; }
+
+    .notice-bar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      padding: 18px 22px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+    .notice-bar strong { color: var(--ink); }
+    .notice-bar ul { margin-top: 8px; padding-left: 20px; }
+    .notice-bar li { margin-bottom: 3px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px rgba(27, 25, 23, 0.05);
+    }
+    .card-visual {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #222;
+    }
+    .card-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .card-tag {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 3px;
+      letter-spacing: 0.06em;
+    }
+    .card--a .card-tag { background: #fff; color: #171717; border: 1px solid #d4d0c8; }
+    .card--b .card-tag { background: #110f0d; color: var(--amber); border: 1px solid var(--amber); }
+    .card--c .card-tag { background: var(--navy); color: #fff; }
+
+    .card-body {
+      padding: 22px 22px 24px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .card-ref {
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .card h2 {
+      font-size: 20px; font-weight: 800; line-height: 1.35; margin-bottom: 8px;
+    }
+    .card--b h2 { font-family: "Shippori Mincho", serif; }
+    .card-sub {
+      font-size: 13px; font-weight: 700; color: var(--sub);
+      padding-bottom: 12px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card p { font-size: 13.5px; color: var(--sub); margin-bottom: 14px; }
+    .card ul {
+      list-style: none; margin-bottom: 20px;
+      font-size: 12.5px; color: var(--ink);
+    }
+    .card ul li { padding: 4px 0 4px 14px; position: relative; }
+    .card ul li::before { content: "・"; position: absolute; left: 0; color: var(--muted); }
+    .card-btn {
+      margin-top: auto;
+      display: block; text-align: center; text-decoration: none;
+      padding: 13px 16px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+    .card-btn:hover { opacity: 0.86; }
+    .card--a .card-btn { background: #171717; color: #fff; }
+    .card--b .card-btn { background: var(--obsidian); color: var(--amber); border: 1px solid var(--amber); }
+    .card--c .card-btn { background: var(--crimson); color: #fff; }
+
+    .block {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .block h3 {
+      font-size: 19px; font-weight: 800; margin-bottom: 8px;
+    }
+    .block .lead {
+      font-size: 13.5px; color: var(--sub); margin-bottom: 18px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%; border-collapse: collapse; min-width: 680px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f2efe8; font-weight: 700; color: var(--ink); }
+    td:first-child { font-weight: 700; background: #faf8f4; width: 150px; }
+
+    .memo-grid { display: flex; flex-direction: column; gap: 14px; }
+    .radios { display: flex; flex-wrap: wrap; gap: 10px; }
+    .radios label {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+      font-size: 13px; cursor: pointer; background: var(--bg);
+    }
+    textarea {
+      width: 100%; min-height: 96px; padding: 12px;
+      border: 1px solid #cfc9bf; border-radius: 4px;
+      font: inherit; font-size: 13.5px;
+    }
+    .copy-btn {
+      align-self: flex-start;
+      padding: 11px 24px; border-radius: 999px;
+      border: none; background: var(--navy); color: #fff;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    #copied {
+      display: none; font-size: 13px; font-weight: 700; color: #1b6b43;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 20px; text-align: center;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { text-decoration: underline; text-underline-offset: 4px; }
+
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      header { padding: 28px 16px 24px; }
+      main { padding: 24px 14px 56px; }
+      .block { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header>
+    <div class="header-brand">
+      <img src="/assets/img/34539ee6787ef365beb2.webp" alt="株式会社パスサポート ロゴ" width="32" height="25">
+      <span>PASS SUPPORT — V3 RENEWAL PROPOSALS</span>
+    </div>
+    <br>
+    <span class="pill">V3 新規3案 比較ポータル（既存V2は無変更保持）</span>
+    <h1>株式会社パスサポート<br>参考サイト方向性・独立3案（V3）比較</h1>
+    <p>
+      既存V2を残したまま、ご指定の参考サイト3方向性の世界観・情報設計・演出を取り入れてゼロから設計した完全独立3案です。
+      第三者の文章・画像・ロゴ・コードは一切転載せず、パスサポートの真正な素材・経歴・確認済み実績のみで構成しています。
+    </p>
+    <nav class="top-links" aria-label="各案へのクイックリンク">
+      <a class="btn-a" href="/a/">V3 A案を開く</a>
+      <a class="btn-b" href="/b/">V3 B案を開く</a>
+      <a class="btn-c" href="/c/">V3 C案を開く</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="notice-bar" aria-label="V3制作の前提と注記">
+      <strong>V3制作の共通仕様・許諾／未確認事項の注記</strong>
+      <ul>
+        <li><strong>共通収録コンテンツ</strong>：5領域（商品・メニュー開発／製造現場改善／厨房機器活用／技術研修・講演／海外展開・人材育成）、松下純様の経歴・確認済み受賞歴・FABEX 2025／VIBS 2024実績、YouTube密着取材（<code>R73o4L9PWn0</code>）、個別お見積り方針、非送信プレビューフォーム。</li>
+        <li><strong>未確認金額・無料確約の排除</strong>：全案とも未確認の金額表記や「無料相談」等の確約表現は一切含めず、個別お見積り方針で統一しています。</li>
+        <li><strong>許諾・素材確認中の注記</strong>：代表正面ポートレート（現在FABEX実演写真を使用中）、既存サイト由来のイメージ写真（B案背景のショコラ写真 <code>9bd1bc326664117da777.jpg</code>）、ホシザキベトナム様ワークショップおよびFacebook講師実績は、差し替え・確認予定枠として各案内に明記しています。</li>
+      </ul>
+    </section>
+
+    <section class="cards" aria-label="V3 3案カード一覧">
+      <!-- A -->
+      <article class="card card--a">
+        <div class="card-visual">
+          <img src="/assets/img/0fc6e85d73901d96f4b4.webp" alt="V3 A案 イメージ：タルト焼成実演サンプル">
+          <span class="card-tag">V3 A案</span>
+        </div>
+        <div class="card-body">
+          <div class="card-ref">参考方向性：Meatus（白基調・余白・軽やかな演出）</div>
+          <h2>白基調・企業メッセージ軸</h2>
+          <div class="card-sub">余白・大きな企業メッセージ・明快な2カラム編集設計</div>
+          <p>純白とウォームストーンの静かな余白、左レール「+」見出しと右コンテンツの2ゾーン編集グリッド、シャープな写真設計と軽やかなスクロール演出で、先進的で洗練されたコーポレート像を体現します。</p>
+          <ul>
+            <li>スクロール変形ヘッダー＋縦書きScroll cue / Back to top</li>
+            <li>2大主力＋3専門領域の明快な5事業レイアウト</li>
+            <li>ウォームトープ帯の密着動画セクション</li>
+          </ul>
+          <a class="card-btn" href="/a/">V3 A案の実ページを見る →</a>
+        </div>
+      </article>
+
+      <!-- B -->
+      <article class="card card--b">
+        <div class="card-visual">
+          <img src="/assets/img/9bd1bc326664117da777.jpg" alt="V3 B案 イメージ：暗色ショコラ（既存サイト由来）">
+          <span class="card-tag">V3 B案</span>
+        </div>
+        <div class="card-body">
+          <div class="card-ref">参考方向性：ものがたり食堂（暗色・静謐・明朝体）</div>
+          <h2>暗色・静謐・30年の物語軸</h2>
+          <div class="card-sub">食の陰影・Shippori Mincho・縦書きマニフェスト</div>
+          <p>漆黒〜濃炭の静かな画面に食の写真だけが温かく浮かび上がる世界観。PCでは縦書き明朝体で松下様の30年と50歳独立の物語を綴り、全幅写真の間合いを挟んで5領域と現場記録へ導きます。</p>
+          <ul>
+            <li>白版パスサポートロゴ×全面暗色ビジュアルFV＋5本導線</li>
+            <li>PC縦書き・SP横書き自動切替の物語セクション</li>
+            <li>非対称の写真配置と静かな陰影の非送信フォーム</li>
+          </ul>
+          <a class="card-btn" href="/b/">V3 B案の実ページを見る →</a>
+        </div>
+      </article>
+
+      <!-- C -->
+      <article class="card card--c">
+        <div class="card-visual">
+          <img src="/assets/img/e6c0bdc6343317628206.webp" alt="V3 C案 イメージ：FABEX 2025 実演解説">
+          <span class="card-tag">V3 C案</span>
+        </div>
+        <div class="card-body">
+          <div class="card-ref">参考方向性：会計レスキュー（法人B2B営業・課題解決軸）</div>
+          <h2>法人向け課題解決・営業導線軸</h2>
+          <div class="card-sub">明快な2分割ヘッダー・課題→Before/After→FAQ→相談</div>
+          <p>法人担当者が迷わず検討できるよう、白ロゴ＋紺ナビ帯の固定ヘッダーから、5つの課題・Before/After比較・5サービス・料金方針・確認済み実績・相談フロー・全開FAQ・2カラム問い合わせへ一直線に設計しています。</p>
+          <ul>
+            <li>課題01〜05とBefore/After比較カードで導入効果を可視化</li>
+            <li>クリック不要で一覧できる常時展開型FAQ（5問）</li>
+            <li>確認チェック連動の2カラム安心設計デモフォーム</li>
+          </ul>
+          <a class="card-btn" href="/c/">V3 C案の実ページを見る →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" aria-label="参考サイト"><h3>参考サイト</h3><p class="lead">A案：Meatus／B案：about-f（ものがたり食堂方向性）／C案：会計レスキュー。正式URLは確認でき次第、こちらにリンクを掲載します（現時点では未確認のためリンクなし）。</p></section>
+<section class="block" aria-label="V3 3案比較表">
+      <h3>V3 3案の構造比較表（単なる色違いではない設計差異）</h3>
+      <p class="lead">情報設計・書体・写真演出・ヘッダー構造・問い合わせ導線まで、目的別に完全に異なる3つの設計としています。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較軸</th>
+              <th>V3 A案（Meatus方向性）</th>
+              <th>V3 B案（ものがたり食堂方向性）</th>
+              <th>V3 C案（会計レスキュー方向性）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>配色・世界観</td>
+              <td>純白 `#FFFFFF` × ストーン `#F5F3EE` × 動画帯トープ `#877666`</td>
+              <td>漆黒 `#080706` × 濃炭 `#110F0D` × アンバー `#C7A274`</td>
+              <td>白地 × コーポレート紺 `#162A45` × 信頼青 `#1E5FA8` × 相談赤 `#B83227`</td>
+            </tr>
+            <tr>
+              <td>タイポグラフィ</td>
+              <td>Plus Jakarta Sans ＋ Noto Sans JP（大きな企業メッセージ）</td>
+              <td>Shippori Mincho ＋ Cormorant Garamond（PC縦書き物語あり）</td>
+              <td>Noto Sans JP ＋ Inter（視認性・強調マーカー重視）</td>
+            </tr>
+            <tr>
+              <td>ヘッダー構造</td>
+              <td>スクロールで余白が締まる透過白ヘッダー＋丸ピルCTA</td>
+              <td>暗色グラデーション固定ヘッダー（スクロール時暗幕で重なり防止）</td>
+              <td>左・白ロゴ枠＋右・濃紺フル幅ナビ帯の法人向け2分割固定ヘッダー</td>
+            </tr>
+            <tr>
+              <td>情報設計（IA）</td>
+              <td>左レール「+」見出し＋右ワイド列の2ゾーン編集レイアウト</td>
+              <td>FV5導線 → 縦書き物語 → 全幅写真間合い → 非対称5領域 → 年表・記録</td>
+              <td>課題5選 → Before/After → 5カード → 料金方針 → 実績 → 流れ → 全開FAQ</td>
+            </tr>
+            <tr>
+              <td>向いている用途</td>
+              <td>ブランド刷新・大手企業やデザイン感度の高い案件獲得</td>
+              <td>松下様ご本人の人柄・30年の職人哲学に共感する指名相談</td>
+              <td>B2B法人・食品メーカー・店舗運営者からの問い合わせ獲得最大化</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-label="レビューメモ作成">
+      <h3>選定・フィードバック用メモコピー（外部送信なし）</h3>
+      <p class="lead">社内レビューや松下様へのご共有用に、選んだ案とコメントをクリップボードへコピーできます。</p>
+      <div class="memo-grid">
+        <div class="radios">
+          <label><input type="radio" name="v3plan" value="V3 A案（白基調・余白・企業メッセージ軸）">V3 A案</label>
+          <label><input type="radio" name="v3plan" value="V3 B案（暗色・静謐・明朝体・物語軸）">V3 B案</label>
+          <label><input type="radio" name="v3plan" value="V3 C案（法人向け課題解決・営業導線軸）">V3 C案</label>
+          <label><input type="radio" name="v3plan" value="複数案の要素を組み合わせたい">複数案の組み合わせ希望</label>
+        </div>
+        <label for="v3-memo" style="font-size:13px;font-weight:700;">コメント・調整希望</label>
+        <textarea id="v3-memo" placeholder="例：C案の課題〜FAQ構成が分かりやすいが、トップの余白感はA案のように洗練させたい。"></textarea>
+        <button type="button" class="copy-btn" onclick="copyV3Memo()">レビューメモをコピーする</button>
+        <div id="copied" role="status">✓ コピーしました。チャット等へ貼り付けてご共有ください。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    株式会社パスサポート様 Webリニューアル V3 3案比較ポータル（noindex プレビュー）<br>
+    制作：TOMORI -CREATIVE OFFICE- 
+  </footer>
+
+  <script>
+    function copyV3Memo() {
+      var selected = document.querySelector('input[name="v3plan"]:checked');
+      var comment = document.getElementById('v3-memo').value.trim();
+      var text = '【パスサポート V3レビューメモ（AIH-20261219-PASS-V3-REFERENCE-001）】\n' +
+        '候補案：' + (selected ? selected.value : '（未選択）') + '\n' +
+        'コメント：' + (comment || '（記入なし）');
+      function done() { document.getElementById('copied').style.display = 'block'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+  </script>
+</body>
+</html>
